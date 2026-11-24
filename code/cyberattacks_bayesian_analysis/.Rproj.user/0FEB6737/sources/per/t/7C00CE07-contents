@@ -1,0 +1,109 @@
+#Source function: https://stackoverflow.com/questions/13548266/define-all-functions-in-one-r-file-call-them-from-another-r-file-how-if-pos
+source("data_cleaning.R")
+
+#The countries we will be considering for this analysis. These are the country labels with the greatest number of data points.
+labels <- c("United States of America", "United Kingdom of Great Britain and Northern Ireland", "Undetermined", "Russian Federation", 
+            "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
+
+country_col <- 23
+
+#Clean the data
+data <- retain_countries(labels, "cyber_events_2026-11-17.csv", country_col)
+
+# Finding theta for each type of attack for each country (Ashley)
+get_event_subtype_thetas <- function(labels, data, country_col, event_subtype_col) {
+  
+ # A column for each country, and a row for each attack sub-type
+  mat = matrix(0, nrow = 10, ncol = length(labels))
+  
+  attack_subtypes <- c("Message Manipulation", "External Denial of Services", "Internal Denial of Services", "Data Attack", "Physical Attack",
+                    "Exploitation of Sensors", "Exploitation of End Host", "Exploitation of Network Infrastructure", "Exploitation of Application Server",
+                    "Exploitation of Data in Transit")
+  
+  i <- 1
+
+  while (i <= length(data[,event_subtype_col])){
+    
+    #Which function: https://stackoverflow.com/questions/5577727/is-there-an-r-function-for-finding-the-index-of-an-element-in-a-vector
+    country_idx <- which(labels == data[i, country_col])
+    event_subtype_idx <- which(attack_subtypes == data[i, event_subtype_col])
+    mat[event_subtype_idx, country_idx] <-  mat[event_subtype_idx, country_idx] + 1
+    i <- i + 1
+  }
+  
+  #Turn counts into proportions for each country
+  j <- 1
+  while (j <=  length(mat[1,])) {
+    mat[,j] <- mat[,j] / sum(mat[,j])
+    j <- j + 1
+  }
+  
+  return(mat)
+}
+
+# Finding theta for each motive of attack for each country (Ashley)
+get_motive_thetas <- function(labels, data, country_col, motives_col) {
+  
+  # A column for each country, and a row for each attack sub-type
+  mat = matrix(0, nrow = 7, ncol = length(labels))
+  
+  motive_types <- c("Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage", "Financial", "Reputation",
+                    "Personal Attack")
+  
+  i <- 1
+  while (i <= length(data[,motives_col])){
+    
+    #Which function: https://stackoverflow.com/questions/5577727/is-there-an-r-function-for-finding-the-index-of-an-element-in-a-vector
+    country_idx <- which(labels == data[i, country_col])
+    motive_idx <- which(motive_types == data[i, motives_col])
+    mat[motive_idx, country_idx] <-  mat[motive_idx, country_idx] + 1
+    i <- i + 1
+  }
+  
+  #Turn counts into proportions for each country
+  j <- 1
+  while (j <=  length(mat[1,])) {
+    mat[,j] <- mat[,j] / sum(mat[,j])
+    j <- j + 1
+  }
+  
+  return(mat)
+}
+
+event_subtype_col <- 14
+event_subtype_thetas <- get_event_subtype_thetas(labels, data, country_col, event_subtype_col)
+motives_col <- 12
+event_motive_thetas <- get_motive_thetas(labels, data, country_col, motives_col)
+
+#Print the event subtype thetas table (matrix)
+print(event_subtype_thetas)
+#Print the motive thetas table (matrix)
+print(event_motive_thetas)
+
+# Visualize event_subtype thetas
+#Create a barplot for each country's event subtypes
+#labels
+#attack_subtypes <- c("Message Manipulation", "External Denial of Services", "Internal Denial of Services", "Data Attack", "Physical Attack",
+#                     "Exploitation of Sensors", "Exploitation of End Host", "Exploitation of Network Infrastructure", "Exploitation of Application Server",
+#                     "Exploitation of Data in Transit")
+#
+attack_subtypes <- c("MM", "EDoS", "IDoS", "DA", "PA","EoS", "EoEH", "EoNI", "EoAS","EoDT")
+
+col <- 1
+while (col <= length(event_subtype_thetas[1,])) {
+  barplot(event_subtype_thetas[,col], main=cat("Event subtypes for ", labels[col], "\n"), xlab="Event subtype", ylab="Proportion", names.arg=attack_subtypes)
+  col <- col + 1
+}
+
+# Visualize motive thetas
+#Create a barplot for each country's motives
+#labels
+#motive_types <- c("Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage", "Financial", "Reputation",
+#                  "Personal Attack")
+motive_types <- c("P", "S", "PE", "IE", "F","R", "PAk")
+
+col <- 1
+while (col <= length(event_motive_thetas[1,])) {
+  barplot(event_motive_thetas[,col], main=cat("Attack motives for ",labels[col], "\n"), xlab="Motive", ylab="Proportion", names.arg=motive_types)
+  col <- col + 1
+}
