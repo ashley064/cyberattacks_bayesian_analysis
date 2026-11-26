@@ -75,16 +75,16 @@ get_motive_thetas <- function(labels, data, country_col, motives_col) {
 # gets the mu across countries given a matrix of thetas (Samaira)
 # thetas :  matrix where each column is different country and each row
 # is proportion of a particular motive or substype
-get_mu_sigma2 <- function(thetas) {
-  mu_sigma2 <- matrix(0, nrow(thetas), ncol=2)
-  mu_sigma2[, 1] <- rowMeans(thetas)
+get_mu_tau2 <- function(thetas) {
+  mu_tau2 <- matrix(0, nrow(thetas), ncol=2)
+  mu_tau2[, 1] <- rowMeans(thetas)
   i <- 1
   # go through each motive/subtype proportion and get variance
   while(i <= nrow(thetas)) {
-    mu_sigma2[i, 2] <- var(thetas[i,])
+    mu_tau2[i, 2] <- var(thetas[i,])
     i <- i + 1
   }
-  return(mu_sigma2)
+  return(mu_tau2)
 }
 
 event_subtype_col <- 14
@@ -125,5 +125,5 @@ while (col <= length(event_motive_thetas[1,])) {
   col <- col + 1
 }
 
-motive_mu_sigma2 <- get_mu_sigma2(event_motive_thetas)
-subtyle_mu_sigma2 <- get_mu_sigma2(event_subtype_thetas)
+motive_mu_tau2 <- get_mu_tau2(event_motive_thetas)
+subtyle_mu_tau2 <- get_mu_tau2(event_subtype_thetas)
