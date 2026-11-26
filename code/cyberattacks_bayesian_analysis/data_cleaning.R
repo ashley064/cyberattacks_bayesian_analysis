@@ -76,6 +76,13 @@ out_location <- "/Users/ashleygrice/full_cyberattacks_bayesian_analysis/code/cyb
 data <- read.csv(in_location)
 data <- clean_data(data, country_labels, country_col)
 
+#separate vectors (Emily)
+#Extract the four variables from the cleaned data set
+country = data[["country"]]
+motive = data[["motive"]]
+event_subtype = data[["event_subtype"]]
+organization = data[["organization"]]
+
 #Saving a dataframe to a file
 #Writing data to a CSV:https://www.geeksforgeeks.org/r-language/how-to-export-dataframe-to-csv-in-r/
 write.csv(data, out_location)
