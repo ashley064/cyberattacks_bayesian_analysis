@@ -1,16 +1,10 @@
-#Source function: https://stackoverflow.com/questions/13548266/define-all-functions-in-one-r-file-call-them-from-another-r-file-how-if-pos
-source("data_cleaning.R")
-
-#The countries we will be considering for this analysis. These are the country labels with the greatest number of data points.
-labels <- c("United States of America", "United Kingdom of Great Britain and Northern Ireland", "Undetermined", "Russian Federation", 
-            "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
-
-country_col <- 23
+#Read the data (precondition: data has already been cleaned)
+#Reading CSV file into a dataframe in R: https://www.geeksforgeeks.org/r-language/reading-the-csv-file-into-dataframes-in-r/
+#Reading text files to dataframe: https://www.geeksforgeeks.org/r-language/r-read-text-file-to-dataframe/
+cleaned_data_path <- "/Users/ashleygrice/full_cyberattacks_bayesian_analysis/code/cyberattacks_bayesian_analysis/cleaned_cyber_data.csv"
+data <- read.csv(cleaned_data_path)
 
 features <- c("country", "motive", "event_subtype", "organization")
-
-#Clean the data
-data <- retain_countries(labels, "cyber_events_2026-11-17.csv", country_col)
 
 # Finding theta for each type of attack for each country (Ashley)
 get_event_subtype_thetas <- function(labels, data, country_col, event_subtype_col) {
@@ -87,9 +81,16 @@ get_mu_tau2 <- function(thetas) {
   return(mu_tau2)
 }
 
-event_subtype_col <- 14
+#Tables and Visualizations
+#The countries we will be considering for this analysis. These are the country labels with the greatest number of data points.
+labels <- c("United States of America", "United Kingdom of Great Britain and Northern Ireland", "Undetermined", "Russian Federation", 
+                    "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
+
+#Which function: https://stackoverflow.com/questions/5577727/is-there-an-r-function-for-finding-the-index-of-an-element-in-a-vectors
+country_col <- which(colnames(data) == "country")
+event_subtype_col <- which(colnames(data) == "event_subtype")
+motives_col <- which(colnames(data) == "motive")
 event_subtype_thetas <- get_event_subtype_thetas(labels, data, country_col, event_subtype_col)
-motives_col <- 12
 event_motive_thetas <- get_motive_thetas(labels, data, country_col, motives_col)
 
 #Print the event subtype thetas table (matrix)
