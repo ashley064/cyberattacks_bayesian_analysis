@@ -7,6 +7,8 @@ labels <- c("United States of America", "United Kingdom of Great Britain and Nor
 
 country_col <- 23
 
+features <- c("country", "motive", "event_subtype", "organization")
+
 #Clean the data
 data <- retain_countries(labels, "cyber_events_2026-11-17.csv", country_col)
 
@@ -70,6 +72,21 @@ get_motive_thetas <- function(labels, data, country_col, motives_col) {
   return(mat)
 }
 
+# gets the mu across countries given a matrix of thetas (Samaira)
+# thetas :  matrix where each column is different country and each row
+# is proportion of a particular motive or substype
+get_mu_sigma2 <- function(thetas) {
+  mu_sigma2 <- matrix(0, nrow(thetas), ncol=2)
+  mu_sigma2[, 1] <- rowMeans(thetas)
+  i <- 1
+  # go through each motive/subtype proportion and get variance
+  while(i <= nrow(thetas)) {
+    mu_sigma2[i, 2] <- var(thetas[i,])
+    i <- i + 1
+  }
+  return(mu_sigma2)
+}
+
 event_subtype_col <- 14
 event_subtype_thetas <- get_event_subtype_thetas(labels, data, country_col, event_subtype_col)
 motives_col <- 12
@@ -107,3 +124,6 @@ while (col <= length(event_motive_thetas[1,])) {
   barplot(event_motive_thetas[,col], main=cat("Attack motives for ",labels[col], "\n"), xlab="Motive", ylab="Proportion", names.arg=motive_types)
   col <- col + 1
 }
+
+motive_mu_sigma2 <- get_mu_sigma2(event_motive_thetas)
+subtyle_mu_sigma2 <- get_mu_sigma2(event_subtype_thetas)
