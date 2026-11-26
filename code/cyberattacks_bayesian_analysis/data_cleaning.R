@@ -32,5 +32,5 @@ retain_countries <- function(labels, dataset, country_col) {
 # feature_columns : vector with names of columns to retain
 retain_features <- function(dataframe, feature_columns) {
   # creating new dataframe with feature_columns: https://www.geeksforgeeks.org/r-language/extract-specific-column-from-a-dataframe-using-column-name-in-r/
-  return(data.frame(dataframe, feature_columns))
+  return(data.frame(dataframe$feature_columns))
 }
