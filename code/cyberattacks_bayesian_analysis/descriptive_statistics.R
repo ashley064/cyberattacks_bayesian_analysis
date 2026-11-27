@@ -128,3 +128,59 @@ while (col <= length(event_motive_thetas[1,])) {
 
 motive_mu_tau2 <- get_mu_tau2(event_motive_thetas)
 subtyle_mu_tau2 <- get_mu_tau2(event_subtype_thetas)
+
+# Find kappa for motive and type of attack (Emily)
+# Country proportions for the motive and attack-type analyses
+valid_motives = c(
+  "Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage",
+  "Financial", "Reputation", "Personal Attack"
+)
+
+valid_subtypes = c(
+  "Message Manipulation", "External Denial of Services",
+  "Internal Denial of Services", "Data Attack", "Physical Attack",
+  "Exploitation of Sensors", "Exploitation of End Host",
+  "Exploitation of Network Infrastructure", "Exploitation of Application Server",
+  "Exploitation of Data in Transit"
+)
+
+# Use the same country labels and the same order as theta matrices
+country_group = factor(data$country, levels = labels)
+
+motive_counts = table(country_group[data$motive %in% valid_motives])
+subtype_counts = table(country_group[data$event_subtype %in% valid_subtypes])
+
+kappa_table = data.frame(
+  country = labels,
+  motive_n = as.integer(motive_counts),
+  motive_kappa = as.numeric(prop.table(motive_counts)),
+  subtype_n = as.integer(subtype_counts),
+  subtype_kappa = as.numeric(prop.table(subtype_counts))
+)
+
+print(kappa_table, digits = 4, row.names = FALSE)
+colSums(kappa_table[c("motive_kappa", "subtype_kappa")])
+
+# Visualize kappa for motive and attack type 
+country_names = as.character(kappa_table$country)
+country_names[country_names == "United States of America"] = "US"
+country_names[country_names == "United Kingdom of Great Britain and Northern Ireland"] = "UK"
+country_names[country_names == "Russian Federation"] = "Russia"
+
+kappa_percent = 100 * rbind(
+  "Motive" = kappa_table$motive_kappa,
+  "Attack type" = kappa_table$subtype_kappa
+)
+
+old_par = par(mar = c(4, 10, 3, 1))
+barplot(
+  kappa_percent,
+  beside = TRUE, horiz = TRUE,
+  names.arg = country_names, las = 1, cex.names = 0.8,
+  col = c("steelblue", "tan3"),
+  legend.text = rownames(kappa_percent),
+  args.legend = list(x = "topright", bty = "n"),
+  xlab = "Share of eligible records (%)",
+  main = "Proportion of Target country by analysis"
+)
+par(old_par)
