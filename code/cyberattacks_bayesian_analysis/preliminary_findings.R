@@ -1,4 +1,5 @@
 #File for deriving Bayesian findings 
+library(MCMCpack)
 
 #Dirichlet distribution implementation (Ashley) 
 #Preconditions:
@@ -30,3 +31,9 @@ dirichlet <- function(thetas, a) {
   probability <- (gamma_a_sums / a_product) * theta_product
   return(probability)
 }
+
+
+#Example using rdirichlet from MCMC pack (https://www.geeksforgeeks.org/r-language/dirichlet-distribution-in-r/)
+a <- c(1,2,3,4,5,6,7,8,9)
+vals <- rdirichlet(10, a)
+print(vals)
