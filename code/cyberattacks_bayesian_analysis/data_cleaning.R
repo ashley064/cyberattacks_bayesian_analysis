@@ -52,6 +52,7 @@ retain_features <- function(dataframe) {
   return(dataframe)
 }
 
+#Function for cleaning the original data (Ashley)
 #Precondition: data is a dataframe containing information that has already been read by a CSV
 clean_data <- function(data, country_labels, country_col) {
   #Clean the data
@@ -60,8 +61,7 @@ clean_data <- function(data, country_labels, country_col) {
   return(data)
 }
 
-#Now, run clean data
-
+#Now, run clean data (Ashley)
 #The countries we will be considering for this analysis. These are the country labels with the greatest number of data points.
 country_labels <- c("United States of America", "United Kingdom of Great Britain and Northern Ireland", "Undetermined", "Russian Federation", 
                     "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
