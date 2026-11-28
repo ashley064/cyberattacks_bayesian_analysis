@@ -1,7 +1,7 @@
 #Read the data (precondition: data has already been cleaned)
 #Reading CSV file into a dataframe in R: https://www.geeksforgeeks.org/r-language/reading-the-csv-file-into-dataframes-in-r/
 #Reading text files to dataframe: https://www.geeksforgeeks.org/r-language/r-read-text-file-to-dataframe/
-cleaned_data_path <- "/Users/ashleygrice/full_cyberattacks_bayesian_analysis/code/cyberattacks_bayesian_analysis/cleaned_cyber_data.csv"
+cleaned_data_path <- "cleaned_cyber_data.csv"
 data <- read.csv(cleaned_data_path)
 
 features <- c("country", "motive", "event_subtype", "organization")
@@ -101,33 +101,48 @@ print(event_motive_thetas)
 # Visualize event_subtype thetas
 #Create a barplot for each country's event subtypes
 #labels
-#attack_subtypes <- c("Message Manipulation", "External Denial of Services", "Internal Denial of Services", "Data Attack", "Physical Attack",
-#                     "Exploitation of Sensors", "Exploitation of End Host", "Exploitation of Network Infrastructure", "Exploitation of Application Server",
-#                     "Exploitation of Data in Transit")
-#
+attack_subtypes_full <- c("Message Manipulation", "External Denial of Services", "Internal Denial of Services", "Data Attack", "Physical Attack",
+                     "Exploitation of Sensors", "Exploitation of End Host", "Exploitation of Network Infrastructure", "Exploitation of Application Server",
+                     "Exploitation of Data in Transit")
+
 attack_subtypes <- c("MM", "EDoS", "IDoS", "DA", "PA","EoS", "EoEH", "EoNI", "EoAS","EoDT")
 
 col <- 1
 while (col <= length(event_subtype_thetas[1,])) {
-  barplot(event_subtype_thetas[,col], main=cat("Event subtypes for ", labels[col], "\n"), xlab="Event subtype", ylab="Proportion", names.arg=attack_subtypes)
+  barplot(event_subtype_thetas[,col], main=paste("Event subtypes for", labels[col], "\n"), xlab="Event subtype", ylab="Proportion", names.arg=attack_subtypes)
   col <- col + 1
 }
 
 # Visualize motive thetas
 #Create a barplot for each country's motives
 #labels
-#motive_types <- c("Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage", "Financial", "Reputation",
-#                  "Personal Attack")
+motive_types_full <- c("Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage", "Financial", "Reputation",
+                  "Personal Attack")
 motive_types <- c("P", "S", "PE", "IE", "F","R", "PAk")
 
 col <- 1
 while (col <= length(event_motive_thetas[1,])) {
-  barplot(event_motive_thetas[,col], main=cat("Attack motives for ",labels[col], "\n"), xlab="Motive", ylab="Proportion", names.arg=motive_types)
+  barplot(event_motive_thetas[,col], main=paste("Attack motives for",labels[col], "\n"), xlab="Motive", ylab="Proportion", names.arg=motive_types)
   col <- col + 1
 }
 
 motive_mu_tau2 <- get_mu_tau2(event_motive_thetas)
-subtyle_mu_tau2 <- get_mu_tau2(event_subtype_thetas)
+subtype_mu_tau2 <- get_mu_tau2(event_subtype_thetas)
+
+motive_mu_sigma_table <- data.frame(motive_types_full, motive_mu = motive_mu_tau2[, 1], motive_tau2 = motive_mu_tau2[,2])
+subtype_mu_sigma_table <- data.frame(attack_subtypes_full, subtype_mu = subtype_mu_tau2[, 1], subtype_tau2 = subtype_mu_tau2[,2])
+
+# bar plots of motives
+colors <- c("red", "blue")
+legend_labels <- c(expression(mu), expression(tau^2))
+barplot(t(data.matrix(motive_mu_tau2)), main="Motives distribution", 
+        names.arg=motive_types, xlab="Motives", ylab="value", col=colors, beside=TRUE)
+legend("topright", legend_labels, fill=colors)
+
+# bar plot of subtypes
+barplot(t(data.matrix(subtype_mu_tau2)), main="Subtype distribution", 
+        names.arg=attack_subtypes, xlab="Subtypes", ylab="value", col=colors, beside=TRUE)
+legend("topright", legend_labels, fill=colors)
 
 # Find kappa for motive and type of attack (Emily)
 # Country proportions for the motive and attack-type analyses
