@@ -40,17 +40,79 @@ get_posterior_parameters <- function(country_count_mat, prior_a) {
 }
 
 #Example using rdirichlet from MCMC pack (https://www.geeksforgeeks.org/r-language/dirichlet-distribution-in-r/)
-a <- c(1,2,3,4,5,6,7,8,9)
-vals <- rdirichlet(10, a)
-print(vals)
+#a <- c(1,2,3,4,5,6,7,8,9)
+#vals <- rdirichlet(10, a)
+#print(vals)
 
 motive_counts_mat <- read.csv("country_motive_counts.csv")
-attack_subtype_counts_mat <- read.csv("country_event_subtype_counts.csv")
+event_subtype_counts_mat <- read.csv("country_event_subtype_counts.csv")
 
 # remove first column of indices from matrix
 motive_sample <- motive_counts_mat[, 2:12]
+event_subtype_sample <- event_subtype_counts_mat[, 2:12]
 
-# flat prior
+# flat priors
 motive_flat_a <- matrix(1, nrow=nrow(motive_counts_mat), ncol=ncol(motive_sample))
+event_subtype_flat_a <- matrix(1, nrow=nrow(event_subtype_counts_mat), ncol=ncol(event_subtype_sample))
 
 motive_posterior_parameters <- get_posterior_parameters(data.matrix(motive_sample), motive_flat_a)
+event_subtype_posterior_parameters <- get_posterior_parameters(data.matrix(event_subtype_sample), event_subtype_flat_a)
+num_countries <- length(motive_sample[1,])
+num_motives <- length(motive_sample[,1])
+num_subtypes <- length(event_subtype_sample[,1])
+
+mat_motive_thetas <- matrix(1, nrow=num_motives, ncol=num_countries) #Hold theta for each motive calculated by MC
+mat_motive_vars <- matrix(1, nrow=num_motives, ncol=num_countries)  #Hold variance for each motive calculated by MC  
+mat_subtype_thetas <- matrix(1, nrow=num_subtypes, ncol=num_countries) #Hold theta for each subtype calculated by MC
+mat_subtype_vars <- matrix(1, nrow=num_subtypes, ncol=num_countries)  #Hold variance for each subtype calculated by MC  
+
+#Sample from posterior distributions to approximate them
+i <- 1
+while (i <= num_countries) {
+  
+  #Get 1000 posterior motive samples from this country
+  motive_posterior_samples <- rdirichlet(1000, motive_posterior_parameters[,i])
+  
+  j <- 1
+  while (j <= num_motives) {
+    mat_motive_thetas[j,i] = mean(motive_posterior_samples[,j])
+    mat_motive_vars[j,i] = var(motive_posterior_samples[,j])
+    j <- j + 1
+  }
+  
+  #Get 1000 posterior subtype samples from this country
+  subtype_posterior_samples <- rdirichlet(1000, event_subtype_posterior_parameters[,i])
+  
+  k <- 1
+  while (k <= num_subtypes) {
+    mat_subtype_thetas[k,i] = mean(subtype_posterior_samples[,k])
+    mat_subtype_vars[k,i] = var(subtype_posterior_samples[,k])
+    k <- k + 1
+  }
+  
+  i <- i + 1
+}
+
+#Tables
+print("MC - Posterior expected Proportions for Attack Motives")
+print(mat_motive_thetas)
+
+print("MC - Posterior variance of Proportions for Attack Motives")
+print(mat_motive_vars)
+
+print("MC - Posterior expected Proportions for Attack Subtypes")
+print(mat_subtype_thetas)
+
+print("MC - Posterior variance of Proportions for Attack Sybtypes")
+print(mat_subtype_vars)
+
+#Plots
+labels <- c("United States of America", "United Kingdom of Great Britain and Northern Ireland", "Undetermined", "Russian Federation", "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
+barplot(mat_motive_thetas, main=paste("Posterior expected motive thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels)
+
+barplot(mat_motive_vars, main=paste("Posterior variance of motive thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels)
+
+barplot(mat_subtype_thetas, main=paste("Posterior expected event subtype thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels)
+
+barplot(mat_subtype_vars, main=paste("Posterior variance of event subtype thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels)
+

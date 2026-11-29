@@ -28,8 +28,8 @@ get_event_subtype_thetas <- function(labels, data, country_col, event_subtype_co
   }
   
   # save as csv
-  country_motive_counts <- data.frame(mat)
-  write.csv(country_motive_counts, file="country_event_subtype_counts.csv")
+  country_subtype_counts <- data.frame(mat)
+  write.csv(country_subtype_counts, file="country_event_subtype_counts.csv")
   
   #Turn counts into proportions for each country
   j <- 1
