@@ -202,9 +202,9 @@ kappa_percent = 100 * rbind(
 old_par = par(mar = c(4, 10, 3, 1))
 barplot(
   kappa_percent,
-  beside = TRUE, horiz = TRUE,
-  names.arg = country_names, las = 1, cex.names = 0.8,
-  col = c("steelblue", "tan3"),
+  beside = TRUE, 
+  names.arg = country_names, las = 1, cex.names = 0.8, ylim = c(0, 70),
+  col = c("steelblue", "tan"),
   legend.text = rownames(kappa_percent),
   args.legend = list(x = "topright", bty = "n"),
   xlab = "Share of eligible records (%)",
