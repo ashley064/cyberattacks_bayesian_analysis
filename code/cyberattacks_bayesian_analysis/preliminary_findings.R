@@ -1,4 +1,5 @@
 #File for deriving Bayesian findings 
+#install.packages("MCMCpack")
 library(MCMCpack)
 
 #Dirichlet distribution implementation (Ashley) 
@@ -108,11 +109,29 @@ print(mat_subtype_vars)
 
 #Plots
 labels <- c("United States of America", "United Kingdom of Great Britain and Northern Ireland", "Undetermined", "Russian Federation", "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
-barplot(mat_motive_thetas, main=paste("Posterior expected motive thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels)
+barplot(mat_motive_thetas, 
+        main=paste("Posterior expected motive thetas by country"), 
+        xlab="Country", ylab="Proportion", 
+        names.arg=labels,
+        col=hcl.colors(nrow(mat_motive_thetas),"Set2"))
 
-barplot(mat_motive_vars, main=paste("Posterior variance of motive thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels)
+barplot(mat_motive_vars, 
+        main=paste("Posterior variance of motive thetas by country"), 
+        xlab="Country", ylab="Proportion", 
+        names.arg=labels,
+        col=hcl.colors(nrow(mat_motive_vars),"Set2"))
 
-barplot(mat_subtype_thetas, main=paste("Posterior expected event subtype thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels)
+barplot(mat_subtype_thetas, 
+        main=paste("Posterior expected event subtype thetas by country"), 
+        xlab="Country", 
+        ylab="Proportion", 
+        names.arg=labels,
+        col=hcl.colors(nrow(mat_subtype_thetas),"Set2"))
 
-barplot(mat_subtype_vars, main=paste("Posterior variance of event subtype thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels)
+barplot(mat_subtype_vars, 
+        main=paste("Posterior variance of event subtype thetas by country"), 
+        xlab="Country", 
+        ylab="Proportion", 
+        names.arg=labels,
+        col=hcl.colors(nrow(mat_subtype_vars),"Set2"))
 
