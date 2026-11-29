@@ -108,6 +108,7 @@ print("MC - Posterior variance of Proportions for Attack Sybtypes")
 print(mat_subtype_vars)
 
 #Plots
+<<<<<<< Updated upstream
 labels <- c("United States of America", "United Kingdom of Great Britain and Northern Ireland", "Undetermined", "Russian Federation", "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
 barplot(mat_motive_thetas, 
         main=paste("Posterior expected motive thetas by country"), 
@@ -134,4 +135,24 @@ barplot(mat_subtype_vars,
         ylab="Proportion", 
         names.arg=labels,
         col=hcl.colors(nrow(mat_subtype_vars),"Set2"))
+=======
+colors_motive <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred")
+colors_subtype <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred", "springgreen", "turquoise3", "tan", "slateblue")
+labels <- c("USA", "UK", "Undetermined", "Russia", "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
+motive_legend_labels <- c("Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage", "Financial", "Reputation",
+                          "Personal Attack")
+subtype_legend_labels <-  c("Message Manipulation", "External Denial of Services", "Internal Denial of Services", "Data Attack", "Physical Attack",
+                              "Exploitation of Sensors", "Exploitation of End Host", "Exploitation of Network Infrastructure", "Exploitation of Application Server",
+                              "Exploitation of Data in Transit")
+barplot(mat_motive_thetas, main=expression(paste("Posterior expected motive", theta, "by country")), xlab="Country", ylab="Proportion", names.arg=labels, col=colors_motive, cex.names = 0.8)
+legend(x = 0, y = 0.7, motive_legend_labels, fill=colors_motive, cex=0.7)
 
+barplot(mat_motive_vars, main=paste("Posterior variance of motive thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels, col=colors_motive, cex.axis = 0.8)
+legend("topleft", motive_legend_labels, fill=colors_motive, cex=0.7)
+
+barplot(mat_subtype_thetas, main=paste("Posterior expected event subtype thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels, col=colors_subtype, cex.axis = 0.8)
+>>>>>>> Stashed changes
+
+legend(x = 0, y = 0.9, subtype_legend_labels, fill=colors_subtype, cex=0.6)
+barplot(mat_subtype_vars, main=paste("Posterior variance of event subtype thetas by country"), xlab="Country", ylab="Proportion", names.arg=labels, col=colors_subtype, cex.axis = 0.8)
+legend("topleft", subtype_legend_labels, fill=colors_subtype, cex=0.5)
