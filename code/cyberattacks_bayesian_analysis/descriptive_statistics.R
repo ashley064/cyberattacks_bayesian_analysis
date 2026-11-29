@@ -122,19 +122,19 @@ print(event_motive_thetas)
 
 # Visualize event_subtype thetas
 #Create a barplot for each country's event subtypes
-
+colors_subtype <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred", "springgreen", "turquoise3", "tan", "slateblue")
 col <- 1
 while (col <= length(event_subtype_thetas[1,])) {
-  barplot(event_subtype_thetas[,col], main=paste("Event subtypes for", labels[col], "\n"), xlab="Event subtype", ylab="Proportion", names.arg=attack_subtypes)
+  barplot(event_subtype_thetas[,col], main=paste("Event subtypes for", labels[col], "\n"), xlab="Event subtype", ylab="Proportion", names.arg=attack_subtypes, col=colors_subtype)
   col <- col + 1
 }
 
 # Visualize motive thetas
 #Create a barplot for each country's motives
-
+colors_motive <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred")
 col <- 1
 while (col <= length(event_motive_thetas[1,])) {
-  barplot(event_motive_thetas[,col], main=paste("Attack motives for",labels[col], "\n"), xlab="Motive", ylab="Proportion", names.arg=motive_types)
+  barplot(event_motive_thetas[,col], main=paste("Attack motives for",labels[col], "\n"), xlab="Motive", ylab="Proportion", names.arg=motive_types, , col=colors_motive)
   col <- col + 1
 }
 
