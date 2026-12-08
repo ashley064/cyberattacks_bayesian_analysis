@@ -2,36 +2,7 @@
 #install.packages("MCMCpack")
 library(MCMCpack)
 
-#Dirichlet distribution implementation (Ashley) 
-#Preconditions:
-# 1) a is a vector containing the expected quantity of each label (i.e. 
-#for the case of attack motives, a_i is the prior number of attacks with motive i)
-# 2) thetas is an array of thetas for the labels we are working with (differs 
-#depending on the model being discussed).
-
-#Purpose: Find the probability of a given theta vector given the parameter vector a (conditioning on a)
-#Note: The dirichlet distribution is a conjugate prior for the multinomial distribution 
-dirichlet <- function(thetas, a) {
-  
-  if (length(thetas) != length(a)) {
-    print("Error running dirichlet. Length of thetas array and a array must be equal")
-    return()
-  }
-  
-  gamma_a_sums <- gamma(sum(a))
-  a_product <- 1
-  theta_product <- 1
-  
-  i <- 1
-  while (i <= length(a)) {
-    a_product <- a_product * gamma(a[i])
-    theta_product <- theta_product * (thetas[i] ^ (a[i] - 1))
-    i <- i + 1
-  }
-  
-  probability <- (gamma_a_sums / a_product) * theta_product
-  return(probability)
-}
+# Posterior for theta_j conditioned on y_i and alpha (which has its own dirichlet distribution)
 
 # country_count_mat : matrix where each row is motive/subtype and columns are country.
 # prior_a : matrix of a's for the prior dirichlet distribution for each country.
@@ -52,12 +23,22 @@ event_subtype_counts_mat <- read.csv("country_event_subtype_counts.csv")
 motive_sample <- motive_counts_mat[, 2:12]
 event_subtype_sample <- event_subtype_counts_mat[, 2:12]
 
-# flat priors
-motive_flat_a <- matrix(1, nrow=nrow(motive_counts_mat), ncol=ncol(motive_sample))
-event_subtype_flat_a <- matrix(1, nrow=nrow(event_subtype_counts_mat), ncol=ncol(event_subtype_sample))
+# Priors
+s <- 1 #A scalar indicating the pull of the posterior mean towards values of mu
 
-motive_posterior_parameters <- get_posterior_parameters(data.matrix(motive_sample), motive_flat_a)
-event_subtype_posterior_parameters <- get_posterior_parameters(data.matrix(event_subtype_sample), event_subtype_flat_a)
+for (i in 1:11) {
+  mu_motives <- rdirichlet(1, matrix(data=1, nrow=length(motive_sample[,1])))
+  prior_motive_alphas[,i] <- mu_motives
+  
+  mu_subtypes <- rdirichlet(1, matrix(data=1, nrow=length(event_subtype_sample[,1])))
+  prior_subtype_alphas[,i] <- mu_subtypes
+}
+
+prior_motive_alphas <- s * prior_motive_alphas
+prior_subtype_alphas <- s * prior_subtype_alphas
+
+motive_posterior_parameters <- get_posterior_parameters(data.matrix(motive_sample), prior_motive_alphas)
+event_subtype_posterior_parameters <- get_posterior_parameters(data.matrix(event_subtype_sample), prior_subtype_alphas)
 num_countries <- length(motive_sample[1,])
 num_motives <- length(motive_sample[,1])
 num_subtypes <- length(event_subtype_sample[,1])
@@ -128,3 +109,7 @@ barplot(mat_subtype_thetas, main=expression(paste("Posterior expected event subt
 legend(x = 0, y = 0.95, subtype_legend_labels, fill=colors_subtype, cex=0.5)
 barplot(mat_subtype_vars, main=expression(paste("Posterior variance of event subtype ", theta, " by country")), xlab="Country", ylab="Proportion", names.arg=labels, col=colors_subtype, cex.axis = 0.8)
 legend("topleft", subtype_legend_labels, fill=colors_subtype, cex=0.4)
+
+
+
+
