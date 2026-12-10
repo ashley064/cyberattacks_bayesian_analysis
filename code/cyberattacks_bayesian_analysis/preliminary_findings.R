@@ -112,4 +112,63 @@ legend("topleft", subtype_legend_labels, fill=colors_subtype, cex=0.4)
 
 
 
+#--------------------------------------------------------------------------------------Predictive distributions------------------------------------------------------------------------------------------------------------------
+# These predictive distributions help to answer questions Q1-a, Q1-b, Q1-c, Q2-a, Q2-b, Q2-c as listed in the report.
+
+# Given an array of predicted numbers of each motive or subtype, transforms the vector into a vector of probabilities of 
+# each motive or subtype
+# Precondition: quantities_arr is an array 
+transform_quantities_to_thetas <- function(quantities_arr) {
+  total <- sum(quantities_arr)
+  quantities_arr <- quantities_arr / total
+  return(quantities_arr)
+}
+
+#Sample from the predictive motive distribution for Russia
+russia_posterior_motive_thetas <- mat_motive_thetas[,4]
+russia_n_attacks <- sum(motive_sample[,4])
+russia_posterior_motives_prediction <- rmultinom(1, russia_n_attacks, russia_posterior_motive_thetas)
+print("Predicted proportion of attacks associated with each motive for Russia")
+russia_motive_thetas_prediction <- transform_quantities_to_thetas(russia_posterior_motives_prediction)
+print(russia_motive_thetas_prediction)
+
+#Sample from the predictive motive distribution for the United States
+usa_posterior_motive_thetas <- mat_motive_thetas[,1]
+usa_n_attacks <- sum(motive_sample[,1])
+usa_posterior_motives_prediction <- rmultinom(1, usa_n_attacks, usa_posterior_motive_thetas)
+print("Predicted proportion of attacks associated with each motive for the United States")
+usa_motive_thetas_prediction <- transform_quantities_to_thetas(usa_posterior_motives_prediction)
+print(usa_motive_thetas_prediction)
+
+#Sample from the predictive motive distribution for Ukraine
+ukraine_posterior_motive_thetas <- mat_motive_thetas[,6]
+ukraine_n_attacks <- sum(motive_sample[,6])
+ukraine_posterior_motives_prediction <- rmultinom(1, ukraine_n_attacks, ukraine_posterior_motive_thetas)
+print("Predicted proportion of attacks associated with each motive for Ukraine")
+ukraine_motive_thetas_prediction <- transform_quantities_to_thetas(ukraine_posterior_motives_prediction)
+print(ukraine_motive_thetas_prediction)
+
+#Sample from the predictive subtype distribution for Russia
+russia_posterior_subtype_thetas <- mat_subtype_thetas[,4]
+russia_n_attacks <- sum(event_subtype_sample[,4])
+russia_posterior_subtypes_prediction <- rmultinom(1, russia_n_attacks, russia_posterior_subtype_thetas)
+print("Predicted proportion of attacks associated with each event subtype for Russia")
+russia_subtype_thetas_prediction <- transform_quantities_to_thetas(russia_posterior_subtypes_prediction)
+print(russia_subtype_thetas_prediction)
+
+#Sample from the predictive subtype distribution for the United States
+usa_posterior_subtype_thetas <- mat_subtype_thetas[,1]
+usa_n_attacks <- sum(event_subtype_sample[,1])
+usa_posterior_subtypes_prediction <- rmultinom(1, usa_n_attacks, usa_posterior_subtype_thetas)
+print("Predicted proportion of attacks associated with each event subtype for the United States")
+usa_subtype_thetas_prediction <- transform_quantities_to_thetas(usa_posterior_subtypes_prediction)
+print(usa_subtype_thetas_prediction)
+
+#Sample from the predictive subtype distribution for Ukraine
+ukraine_posterior_subtype_thetas <- mat_subtype_thetas[,6]
+ukraine_n_attacks <- sum(event_subtype_sample[,6])
+ukraine_posterior_subtypes_prediction <- rmultinom(1, ukraine_n_attacks, ukraine_posterior_subtype_thetas)
+print("Predicted proportion of attacks associated with each motive for Ukraine")
+ukraine_subtype_thetas_prediction <- transform_quantities_to_thetas(ukraine_posterior_subtypes_prediction)
+print(ukraine_subtype_thetas_prediction)
 
