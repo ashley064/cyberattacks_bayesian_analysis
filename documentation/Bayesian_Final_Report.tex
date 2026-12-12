@@ -23,7 +23,8 @@
 %  \usepackage[dblblindworkshop]{neurips_2026}
 % 7. "education" option is used for the Education Track
   \usepackage[education]{neurips_2026}
-
+  \usepackage{amsmath}
+  \usepackage{float}
 
 % After being accepted, the authors should add "final" behind the track to compile a camera-ready version.
 % 1. Main Track
@@ -103,16 +104,15 @@
 
 \begin{abstract}
 
-Out abstract will go here, summarising our overall research project and findings.
+<Our abstract will go here, summarising our overall research project and findings.>
 
 \end{abstract}
 
 \section{Purpose}
 
-The purpose of this project is to use Bayesian modeling to be able to a) predict the type of a given cyber attack given the associated
-motive and victim country and b) predict the motive of an attack given the type and victim country of the attack. Bayesian models will
+The purpose of this project is <insert purpose>. Bayesian models will
 be developed using data provided by the University of Maryland School of Public Policy's Cyber Events Database, and the uncertainty
-of the resulting estimates will be quantified. 
+of the resulting estimates will be quantified.\\
 
 To this end, the following questions and subquestions have been formed to guide the direction of the analyses presented in this study.\\
 
@@ -141,11 +141,131 @@ label most likely to be associated with?
 
 \section{Proposed Bayesian Method}
 
-Our new model
-
-\includegraphics[scale=0.75]{between_group_model.png}
-
 \section{Data Analysis and Results Interpretation}
+
+The posterior distribution was approximated using the Monte Carlo method, and the predictive motive and subtype predictive distributions for Russia, the United
+States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as described in the method above. 
+
+\subsection{Figures}
+
+%Captioning figures in .tex: https://tex.stackexchange.com/questions/128185/how-to-give-floats-figures-titles
+%Dealing with floats in .tex: https://tex.stackexchange.com/questions/16207/image-from-includegraphics-showing-up-in-wrong-location
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.25]{posterior_expected_motive_thetas.png}
+  \caption{The posterior expected proportion ($\theta$) attributed to each motive type by country}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.25]{posterior_expected_subtype_thetas.png}
+  \caption{The posterior expected proportion ($\theta$) attributed to each attack subtype by country}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.25]{posterior_motive_thetas_variance.png}
+  \caption{The variance of Monte Carlo $\theta$ samples for each motive by country}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.25]{posterior_subtype_thetas_variance.png}
+  \caption{The variance of Monte Carlo $\theta$ samples for each attack subtype by country}
+\end{figure}
+
+\subsection{Tables}
+% Table format used from third example in the following resource: https://www.overleaf.com/learn/latex/Tables
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{||c c c c||}
+  \hline
+  Motive & Russia & United States & Ukraine \\ [0.5ex]
+  \hline \hline 
+  Protest & 0.553 & 0.030 & 0.351 \\
+  \hline
+  Sabotage & 0.088 & 0.007 & 0.307 \\
+  \hline
+  Political-Espionage & 0.055 & 0.018 & 0.181 \\
+  \hline
+  Industrial-Espionage & 0.004 & 0.004 & 0.000 \\
+  \hline
+  Financial & 0.131 & 0.728 & 0.031 \\
+  \hline
+  Reputation & 0.000 & 0.001 & 0.000 \\
+  \hline
+  Personal Attack & 0.002 & 0.007 & 0.000 \\
+  \hline
+  Undetermined & 0.167 & 0.205 & 0.131 \\
+\end{tabular}
+\end{center}
+\caption{Predictive probability of a cyberattack being of a particular motive by country (rounded to 3 d.p.)}
+\end{figure}
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{||c c c c||}
+  \hline
+  Event Subtype & Russia & United States & Ukraine \\ [0.5ex]
+  \hline \hline 
+  Message Manipulation & 0.160 & 0.056 & 0.107 \\
+  \hline
+  External Denial of Services & 0.000 & 0.000 & 0.000 \\
+  \hline
+  Internal Denial of Services & 0.000 & 0.000 & 0.000 \\
+  \hline
+  Data Attack & 0.177 & 0.235 & 0.454 \\
+  \hline
+  Physical Attack & 0.029 & 0.005 & 0.011 \\
+  \hline
+  Exploitation of Sensors & 0.015 & 0.017 & 0.004 \\
+  \hline
+  Exploitation of End Host & 0.055 & 0.115 & 0.132 \\
+  \hline
+  Exploitation of Network Infrastructure & 0.017 & 0.004 & 0.014 \\
+  \hline
+  Exploitation of Application Server & 0.427 & 0.500 & 0.143 \\
+  \hline 
+  Exploitation of Data in Transit & 0.003 & 0.003 & 0.011 \\
+  \hline
+  Undetermined & 0.116 & 0.065 & 0.125
+\end{tabular}
+\end{center}
+\caption{Predictive probability of a cyberattack being of a particular subtype by country (rounded to 3 d.p.)}
+\end{figure}
+  
+\subsection{Analysis}
+
+We now answer the research questions posed in the "purpose" section of this report.\\ 
+
+Q1a-c and Q2a-c: The answers to study questions Q1-a - Q1-c are provided in table
+2 above, while the answers to study questions Q2-a - Q2-c are provided in table 1. Of particular interest are the following facts (note that "have" here refers to 
+a country falling victim to an attack with a certain motive or subtype):
+
+\begin{itemize}
+\item Of all possible motives, the model predicts Russia being most likely to have a protest-related attack with 55.3\% probability.\\
+\item Of all possible motives, the model predicts the United States being most likely to have a financially-motivated attack with 55.3\% probability.\\
+\item Of all possible motives, the model predicts Ukraine being most likely to have a protest-related attack with 35.3\% probability.\\
+\item Of all possible subtypes, the model predicts the Russia being most likely to have an exploitation of application server attack with 42.7\% probability.\\
+\item Of all possible motives, the model predicts the United States being most likely to have a exploitation of application server attack with 50\% probability.\\
+\item Of all possible motives, the model predicts Ukraine being most likely to have a data attack with 45.4\% probability.\\
+\end{itemize}
+
+Q1: Are certain countries more likely to experience certain types of cyber attacks?\\
+
+We can use the posterior distribution to answer this question, therefore incorporating the information learned by the model after seeing the data. 
+Figure 2 reveals that a similar pattern regarding attack subtype proportion is followed by the countries studied. In particular, data attack and exploitation of 
+application server generally accounted for the greatest proportion of observations. However, some subtypes were more prevalent in some countries than others. One 
+example is "exploitation of sensors", which generally does not comprise a large portion of the attacks. However, it was found that this factor seems to be slightly more 
+prevalent in the United States and Russia than in other countries. 
+
+
+Q2: Are certain countries more likely to fall victim to cyberattacks with certain motives?\\
+
+A greater variability in the proportion of attacks of different motives was observed from the posterior distribution than for the attack subtypes. The posterior 
+distribution shows the greatest number of attacks being attributed to financial motives for Russia and Ukraine, where protest sabatoge related motives account for 
+a greater proportion of attacks than in any other country included in this study.
 
 \section{Limitations}
 There are two fundamental parts to the Bayesian analysis provided in this study: the Bayesian statistical method developed and the data that
@@ -164,6 +284,14 @@ Assumption 3: The motives and subtypes of attacks within different countries are
 one country does not impact the number of attacks with the same subtype in the other countries. Analogously, the number of attacks with a given motive in
 one country does not impact the number of attacks with the same motive in the other countries.
 
+It is also worth noting that the Cyberevents Database dataset, as it is originally formatted, allows for a single cyberattack to be associated with multiple motives
+and multiple subtypes. Our method involves counting the number of occurances of each different subtype and attack motive. This means that the total number of subtype
+occurances and attack motive occurances are not guarenteed to add to the number of cyberattacks considered. The sampling model for the number of attacks of each motive
+for a given country $j$ is $\mathbf{Y_j} \sim $ multinomial($n_j, \boldsymbol\theta$), where $n_j = \sum^{m}_{i=1} o_i$, where there are $m$ different motives and $o_i$
+is the number of attacks in the database that have motive $i$ listed as one of the motives in the motive column. This logic is analogous in the case of considering 
+the sampling distribution for for the number of attacks with each subtype. Such a set-up leads to a limitation where our proposed motive and subtype predictive distributions 
+for a given country will not be able to provide predictions for the case in which a country may be affectd by a cyberattack with a combination of motives or attack subtypes.
+
 \subsection{Data}
 This study only uses data collected as part of the University of Maryland Cyberevents Database. Because this data is obtained using a Python
 script to scrape the web, it is possible that there are gaps in the knowledge obtained from the script. Future work could involve performing a similar 
@@ -177,5 +305,6 @@ the dataabse having 40-60 fewer June records than expected from this year. This 
 the data.
 
 \section{References}
+<insert references here>
 
 \end{document}
