@@ -91,15 +91,14 @@ print("MC - Posterior variance of Proportions for Attack Sybtypes")
 print(mat_subtype_vars)
 
 #Plots
-
-colors_motive <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred")
-colors_subtype <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred", "springgreen", "turquoise3", "tan", "slateblue")
+colors_motive <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred","pink")
+colors_subtype <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred","springgreen", "turquoise3", "tan","pink")
 labels <- c("USA", "UK", "Undetermined", "Russia", "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
 motive_legend_labels <- c("Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage", "Financial", "Reputation",
-                          "Personal Attack")
+                          "Personal Attack", "Undetermined")
 subtype_legend_labels <-  c("Message Manipulation", "External Denial of Services", "Internal Denial of Services", "Data Attack", "Physical Attack",
                               "Exploitation of Sensors", "Exploitation of End Host", "Exploitation of Network Infrastructure", "Exploitation of Application Server",
-                              "Exploitation of Data in Transit")
+                              "Exploitation of Data in Transit", "Undetermined")
 barplot(mat_motive_thetas, main=expression(paste("Posterior expected motive ", theta, " by country")), xlab="Country", ylab="Proportion", names.arg=labels, col=colors_motive, cex.names = 0.8)
 legend(x = 0, y = 0.7, motive_legend_labels, fill=colors_motive, cex=0.7)
 
