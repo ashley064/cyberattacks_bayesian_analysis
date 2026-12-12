@@ -10,6 +10,7 @@ retain_countries <- function(labels, data, country_col) {
     country <- data[i,country_col]
     
     #%in% function: https://stackoverflow.com/questions/1169248/test-if-a-vector-contains-a-given-element
+    #isTRUE and isFalse functions: R studio help page and https://www.geeksforgeeks.org/r-language/check-if-a-value-or-a-logical-expression-is-true-in-r-programming-istrue-function/
     if (isFALSE(country %in% labels)) {
       #Remove the row if it was associated with a country that is not in our list of labels
       #Modifying dataframes in R:https://www.geeksforgeeks.org/r-language/how-to-create-index-and-modify-data-frame-in-r/
@@ -21,8 +22,6 @@ retain_countries <- function(labels, data, country_col) {
   
   return(data)
 }
-
-#TODO: reference isTRUE and isFALSE functions
 
 # Extracting necessary feature columns (Samaira)
 # datafame : the data in the form of a dataframe
@@ -68,8 +67,8 @@ country_labels <- c("United States of America", "United Kingdom of Great Britain
 
 country_col <- 23
 
-in_location <- "/Users/ashleygrice/full_cyberattacks_bayesian_analysis/code/cyberattacks_bayesian_analysis/cyber_events_2026-11-17.csv"
-out_location <- "/Users/ashleygrice/full_cyberattacks_bayesian_analysis/code/cyberattacks_bayesian_analysis/cleaned_cyber_data.csv"
+in_location <- "cyber_events_2026-11-17.csv"
+out_location <- "test_cyber_data.csv"
 
 #Reading CSV file into a dataframe in R: https://www.geeksforgeeks.org/r-language/reading-the-csv-file-into-dataframes-in-r/
 #Reading text files to dataframe: https://www.geeksforgeeks.org/r-language/r-read-text-file-to-dataframe/
@@ -86,4 +85,3 @@ organization = data[["organization"]]
 #Saving a dataframe to a file
 #Writing data to a CSV:https://www.geeksforgeeks.org/r-language/how-to-export-dataframe-to-csv-in-r/
 write.csv(data, out_location)
-

@@ -9,21 +9,29 @@ features <- c("country", "motive", "event_subtype", "organization")
 # Finding theta for each type of attack for each country (Ashley)
 get_event_subtype_thetas <- function(labels, data, country_col, event_subtype_col) {
   
- # A column for each country, and a row for each attack sub-type
-  mat = matrix(0, nrow = 10, ncol = length(labels))
   
   attack_subtypes <- c("Message Manipulation", "External Denial of Services", "Internal Denial of Services", "Data Attack", "Physical Attack",
                     "Exploitation of Sensors", "Exploitation of End Host", "Exploitation of Network Infrastructure", "Exploitation of Application Server",
-                    "Exploitation of Data in Transit")
+                    "Exploitation of Data in Transit", "Undetermined")
+  
+  # A column for each country, and a row for each attack sub-type
+  mat <- matrix(0, nrow = length(attack_subtypes), ncol = length(labels))
   
   i <- 1
-
   while (i <= length(data[,event_subtype_col])){
     
     #Which function: https://stackoverflow.com/questions/5577727/is-there-an-r-function-for-finding-the-index-of-an-element-in-a-vector
     country_idx <- which(labels == data[i, country_col])
-    event_subtype_idx <- which(attack_subtypes == data[i, event_subtype_col])
-    mat[event_subtype_idx, country_idx] <-  mat[event_subtype_idx, country_idx] + 1
+    
+    #An attack can have multiple subtypes. Count the occurrence of each subtype.
+    for (k in 1:length(attack_subtypes)) {
+      #grepl command: https://www.r-bloggers.com/2024/08/how-to-check-if-a-string-contains-specific-characters-in-r-a-comprehensive-guide-with-base-r-string-stringi/
+      if (isTRUE(grepl(attack_subtypes[k], data[i, event_subtype_col], ignore.case = FALSE))) {
+        event_subtype_idx <- k
+        mat[event_subtype_idx, country_idx] <-  mat[event_subtype_idx, country_idx] + 1
+      }
+    }
+  
     i <- i + 1
   }
   
@@ -44,19 +52,26 @@ get_event_subtype_thetas <- function(labels, data, country_col, event_subtype_co
 # Finding theta for each motive of attack for each country (Ashley)
 get_motive_thetas <- function(labels, data, country_col, motives_col) {
   
-  # A column for each country, and a row for each attack sub-type
-  mat = matrix(0, nrow = 7, ncol = length(labels))
-  
   motive_types <- c("Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage", "Financial", "Reputation",
-                    "Personal Attack")
+                    "Personal Attack", "Undetermined")
+  
+  # A column for each country, and a row for each attack sub-type
+  mat = matrix(0, nrow = length(motive_types), ncol = length(labels))
   
   i <- 1
   while (i <= length(data[,motives_col])){
     
-    #Which function: https://stackoverflow.com/questions/5577727/is-there-an-r-function-for-finding-the-index-of-an-element-in-a-vector
+    # Which function: https://stackoverflow.com/questions/5577727/is-there-an-r-function-for-finding-the-index-of-an-element-in-a-vector
     country_idx <- which(labels == data[i, country_col])
-    motive_idx <- which(motive_types == data[i, motives_col])
-    mat[motive_idx, country_idx] <-  mat[motive_idx, country_idx] + 1
+    
+    #An attack can have multiple motives Count the occurrence of each motive.
+    for (k in 1:length(motive_types)) {
+      if (isTRUE(grepl(motive_types[k], data[i, motives_col], ignore.case = FALSE))) {
+        motive_idx <- k
+        mat[motive_idx, country_idx] <-  mat[motive_idx, country_idx] + 1
+      }
+    }
+  
     i <- i + 1
   }
   
@@ -64,7 +79,7 @@ get_motive_thetas <- function(labels, data, country_col, motives_col) {
   country_motive_counts <- data.frame(mat)
   write.csv(country_motive_counts, file="country_motive_counts.csv")
   
-  #Turn counts into proportions for each country
+  # Turn counts into proportions for each country
   j <- 1
   while (j <=  length(mat[1,])) {
     mat[,j] <- mat[,j] / sum(mat[,j])
@@ -76,7 +91,7 @@ get_motive_thetas <- function(labels, data, country_col, motives_col) {
 
 # gets the mu across countries given a matrix of thetas (Samaira)
 # thetas :  matrix where each column is different country and each row
-# is proportion of a particular motive or substype
+# is proportion of a particular motive or subtype
 get_mu_tau2 <- function(thetas) {
   mu_tau2 <- matrix(0, nrow(thetas), ncol=2)
   mu_tau2[, 1] <- rowMeans(thetas)
@@ -97,14 +112,14 @@ labels <- c("United States of America", "United Kingdom of Great Britain and Nor
 #labels
 attack_subtypes_full <- c("Message Manipulation", "External Denial of Services", "Internal Denial of Services", "Data Attack", "Physical Attack",
                           "Exploitation of Sensors", "Exploitation of End Host", "Exploitation of Network Infrastructure", "Exploitation of Application Server",
-                          "Exploitation of Data in Transit")
+                          "Exploitation of Data in Transit", "Undetermined")
 
-attack_subtypes <- c("MM", "EDoS", "IDoS", "DA", "PA","EoS", "EoEH", "EoNI", "EoAS","EoDT")
+attack_subtypes <- c("MM", "EDoS", "IDoS", "DA", "PA","EoS", "EoEH", "EoNI", "EoAS","EoDT", "Udt")
 
 #labels
 motive_types_full <- c("Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage", "Financial", "Reputation",
-                       "Personal Attack")
-motive_types <- c("P", "S", "PE", "IE", "F","R", "PAk")
+                       "Personal Attack", "Undetermined")
+motive_types <- c("P", "S", "PE", "IE", "F","R", "PAk", "Udt")
 
 #Which function: https://stackoverflow.com/questions/5577727/is-there-an-r-function-for-finding-the-index-of-an-element-in-a-vectors
 country_col <- which(colnames(data) == "country")
@@ -112,8 +127,6 @@ event_subtype_col <- which(colnames(data) == "event_subtype")
 motives_col <- which(colnames(data) == "motive")
 event_subtype_thetas <- get_event_subtype_thetas(labels, data, country_col, event_subtype_col)
 event_motive_thetas <- get_motive_thetas(labels, data, country_col, motives_col)
-
-
 
 #Print the event subtype thetas table (matrix)
 print(event_subtype_thetas)
@@ -131,7 +144,7 @@ while (col <= length(event_subtype_thetas[1,])) {
 
 # Visualize motive thetas
 #Create a barplot for each country's motives
-colors_motive <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred")
+colors_motive <- c("red3", "steelblue", "seagreen", "yellow","plum","orange2","violetred","coral")
 col <- 1
 while (col <= length(event_motive_thetas[1,])) {
   barplot(event_motive_thetas[,col], main=paste("Attack motives for",labels[col], "\n"), xlab="Motive", ylab="Proportion", names.arg=motive_types, , col=colors_motive)
@@ -210,4 +223,5 @@ barplot(
   xlab = "Share of eligible records (%)",
   main = "Proportion of Target country by analysis"
 )
+
 par(old_par)
