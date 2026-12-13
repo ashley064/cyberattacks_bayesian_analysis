@@ -16,7 +16,9 @@ get_posterior_parameters <- function(country_count_mat, prior_a) {
   posterior <- country_count_mat + prior_matrix
   return(posterior)
 }
-
+labels <- c("USA", "UK", "Undetermined", "Russia", "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
+motive_legend_labels <- c("Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage", "Financial", "Reputation",
+                          "Personal Attack", "Undetermined")
 #Example using rdirichlet from MCMC pack (https://www.geeksforgeeks.org/r-language/dirichlet-distribution-in-r/)
 #a <- c(1,2,3,4,5,6,7,8,9)
 #vals <- rdirichlet(10, a)
@@ -61,6 +63,10 @@ while (i <= num_countries) {
   #Get 1000 posterior motive samples from this country
   motive_posterior_samples <- rdirichlet(1000, motive_posterior_parameters[,i])
   
+  # make bloxplot for this country
+  motive_post_samples_dataframe <- data.frame(motive_posterior_samples)
+  boxplot(motive_post_samples_dataframe, main=paste("Motive distribution", labels[i]), names = motive_legend_labels)
+  
   j <- 1
   while (j <= num_motives) {
     mat_motive_thetas[j,i] = mean(motive_posterior_samples[,j])
@@ -97,9 +103,7 @@ print(mat_subtype_vars)
 #Plots
 colors_motive <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred","pink")
 colors_subtype <- c("red3", "steelblue", "seagreen", "yellow", "plum", "orange2", "violetred","springgreen", "turquoise3", "tan","pink")
-labels <- c("USA", "UK", "Undetermined", "Russia", "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
-motive_legend_labels <- c("Protest", "Sabotage", "Political-Espionage", "Industrial-Espionage", "Financial", "Reputation",
-                          "Personal Attack", "Undetermined")
+
 subtype_legend_labels <-  c("Message Manipulation", "External Denial of Services", "Internal Denial of Services", "Data Attack", "Physical Attack",
                               "Exploitation of Sensors", "Exploitation of End Host", "Exploitation of Network Infrastructure", "Exploitation of Application Server",
                               "Exploitation of Data in Transit", "Undetermined")
@@ -179,3 +183,16 @@ print("Predicted proportion of attacks associated with each event subtype for Uk
 ukraine_subtype_thetas_prediction <- transform_quantities_to_thetas(ukraine_posterior_subtypes_prediction)
 print(ukraine_subtype_thetas_prediction)
 
+# comparing undetermined country (index 3 in matrix)
+
+# motive
+# labels <- c("USA", "UK", "Undetermined", "Russia", "Italy", "Ukraine", "Canada", "India", "France", "Australia", "Germany")
+
+mat_confidence <- matrix(nrow=16, ncol=11)
+motive_index <- c(1, 3, 5, 7, 9, 11, 13, 15)
+for(i in 1:8) {
+  for(j in 1:11) {
+    mat_confidence[motive_index[i], j] <- mat_motive_thetas[i, j] - 1.96*mat_motive_vars[i, j]
+    mat_confidence[motive_index[i] + 1, j] <- mat_motive_thetas[i, j] + 1.96*mat_motive_vars[i, j]
+  }
+}
