@@ -130,7 +130,7 @@ Q2: Are certain countries more likely to fall victim to cyberattacks with certai
 \item Q2-c: What is the predictive probability of Ukraine having a cyberattack for each of the given motives?
 \end{itemize}
 
-Q3: There is a country label entitled "undefined". Given the data, which one of the 10 other known countries is this "undefined"
+Q3: There is a country labeled "undefined". Given the data, which one of the 10 other known countries is this "undefined"
 label most likely to be associated with?
 
 \section{The Dataset}
@@ -177,59 +177,59 @@ States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as
 \subsection{Tables}
 % Table format used from third example in the following resource: https://www.overleaf.com/learn/latex/Tables
 
-\begin{figure}
+\begin{figure}[H]
 \begin{center}
 \begin{tabular}{||c c c c||}
   \hline
   Motive & Russia & United States & Ukraine \\ [0.5ex]
   \hline \hline 
-  Protest & 0.553 & 0.030 & 0.351 \\
+  Protest & 0.529 & 0.028 & 0.364 \\
   \hline
-  Sabotage & 0.088 & 0.007 & 0.307 \\
+  Sabotage & 0.118 & 0.006 & 0.281 \\
   \hline
-  Political-Espionage & 0.055 & 0.018 & 0.181 \\
+  Political-Espionage & 0.082 & 0.022 & 0.196 \\
   \hline
-  Industrial-Espionage & 0.004 & 0.004 & 0.000 \\
+  Industrial-Espionage & 0.002 & 0.005 & 0.000 \\
   \hline
-  Financial & 0.131 & 0.728 & 0.031 \\
+  Financial & 0.106 & 0.720 & 0.057 \\
   \hline
-  Reputation & 0.000 & 0.001 & 0.000 \\
+  Reputation & 0.000 & 0.000 & 0.000 \\
   \hline
-  Personal Attack & 0.002 & 0.007 & 0.000 \\
+  Personal Attack & 0.000 & 0.006 & 0.000 \\
   \hline
-  Undetermined & 0.167 & 0.205 & 0.131 \\
+  Undetermined & 0.163 & 0.212 & 0.102 \\
 \end{tabular}
 \end{center}
 \caption{Predictive probability of a cyberattack being of a particular motive by country (rounded to 3 d.p.)}
 \end{figure}
 
-\begin{figure}
+\begin{figure}[H]
 \begin{center}
 \begin{tabular}{||c c c c||}
   \hline
   Event Subtype & Russia & United States & Ukraine \\ [0.5ex]
   \hline \hline 
-  Message Manipulation & 0.160 & 0.056 & 0.107 \\
+  Message Manipulation & 0.180 & 0.060 & 0.107 \\
   \hline
-  External Denial of Services & 0.000 & 0.000 & 0.000 \\
+  External Denial of Services & 0.000 & 0.000 & 0.004 \\
   \hline
   Internal Denial of Services & 0.000 & 0.000 & 0.000 \\
   \hline
-  Data Attack & 0.177 & 0.235 & 0.454 \\
+  Data Attack & 0.154 & 0.245 & 0.357 \\
   \hline
-  Physical Attack & 0.029 & 0.005 & 0.011 \\
+  Physical Attack & 0.009 & 0.004 & 0.018 \\
   \hline
-  Exploitation of Sensors & 0.015 & 0.017 & 0.004 \\
+  Exploitation of Sensors & 0.020 & 0.016& 0.011 \\
   \hline
-  Exploitation of End Host & 0.055 & 0.115 & 0.132 \\
+  Exploitation of End Host & 0.081 & 0.112 & 0.214 \\
   \hline
-  Exploitation of Network Infrastructure & 0.017 & 0.004 & 0.014 \\
+  Exploitation of Network Infrastructure & 0.032 & 0.004 & 0.014 \\
   \hline
-  Exploitation of Application Server & 0.427 & 0.500 & 0.143 \\
+  Exploitation of Application Server & 0.416 & 0.491 & 0.171 \\
   \hline 
-  Exploitation of Data in Transit & 0.003 & 0.003 & 0.011 \\
+  Exploitation of Data in Transit & 0.006 & 0.004 & 0.004 \\
   \hline
-  Undetermined & 0.116 & 0.065 & 0.125
+  Undetermined & 0.102 & 0.064 & 0.100
 \end{tabular}
 \end{center}
 \caption{Predictive probability of a cyberattack being of a particular subtype by country (rounded to 3 d.p.)}
@@ -244,12 +244,12 @@ Q1a-c and Q2a-c: The answers to study questions Q1-a - Q1-c are provided in tabl
 a country falling victim to an attack with a certain motive or subtype):
 
 \begin{itemize}
-\item Of all possible motives, the model predicts Russia being most likely to have a protest-related attack with 55.3\% probability.\\
-\item Of all possible motives, the model predicts the United States being most likely to have a financially-motivated attack with 55.3\% probability.\\
-\item Of all possible motives, the model predicts Ukraine being most likely to have a protest-related attack with 35.3\% probability.\\
-\item Of all possible subtypes, the model predicts the Russia being most likely to have an exploitation of application server attack with 42.7\% probability.\\
-\item Of all possible motives, the model predicts the United States being most likely to have a exploitation of application server attack with 50\% probability.\\
-\item Of all possible motives, the model predicts Ukraine being most likely to have a data attack with 45.4\% probability.\\
+\item Of all possible motives, the model predicts Russia being most likely to have a protest-related attack with 52.9\% probability.\\
+\item Of all possible motives, the model predicts the United States being most likely to have a financially-motivated attack with 72\% probability.\\
+\item Of all possible motives, the model predicts Ukraine being most likely to have a protest-related attack with 36.4\% probability.\\
+\item Of all possible subtypes, the model predicts the Russia being most likely to have an exploitation of application server attack with 41.6\% probability.\\
+\item Of all possible motives, the model predicts the United States being most likely to have a exploitation of application server attack with 49.1\% probability.\\
+\item Of all possible motives, the model predicts Ukraine being most likely to have a data attack with 35.7\% probability.\\
 \end{itemize}
 
 Q1: Are certain countries more likely to experience certain types of cyber attacks?\\
@@ -257,15 +257,14 @@ Q1: Are certain countries more likely to experience certain types of cyber attac
 We can use the posterior distribution to answer this question, therefore incorporating the information learned by the model after seeing the data. 
 Figure 2 reveals that a similar pattern regarding attack subtype proportion is followed by the countries studied. In particular, data attack and exploitation of 
 application server generally accounted for the greatest proportion of observations. However, some subtypes were more prevalent in some countries than others. One 
-example is "exploitation of sensors", which generally does not comprise a large portion of the attacks. However, it was found that this factor seems to be slightly more 
-prevalent in the United States and Russia than in other countries. 
-
+example is "exploitation of sensors", which generally comprise a minimal portion of the attacks. However, it was found that this factor seems to be slightly more 
+prevalent in the United States and Russia than in other countries.\\
 
 Q2: Are certain countries more likely to fall victim to cyberattacks with certain motives?\\
 
-A greater variability in the proportion of attacks of different motives was observed from the posterior distribution than for the attack subtypes. The posterior 
-distribution shows the greatest number of attacks being attributed to financial motives for Russia and Ukraine, where protest sabatoge related motives account for 
-a greater proportion of attacks than in any other country included in this study.
+The results indicate that some motives account for a greater proportion of attacks in some countries and not others. For example, the posterior 
+distribution shows the greatest number of attacks being attributed to financial motives for all of the countries included in the study with the exceptions of Russia and Ukraine,
+where protest-related motives account for a greater proportion of attacks than in any other of the countries.
 
 \section{Limitations}
 There are two fundamental parts to the Bayesian analysis provided in this study: the Bayesian statistical method developed and the data that

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.29)  12 DEC 2026 00:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.29)  13 DEC 2026 01:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -619,48 +619,48 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 {/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
 al/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/texlive/2024
 /texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-<./figures/posterior_expected_motive_thetas.png, id=65, 1417.295pt x 689.57625p
+<./figures/posterior_expected_motive_thetas.png, id=65, 1367.1075pt x 752.8125p
 t>
 File: ./figures/posterior_expected_motive_thetas.png Graphic file (type png)
 <use ./figures/posterior_expected_motive_thetas.png>
 Package pdftex.def Info: ./figures/posterior_expected_motive_thetas.png  used o
 n input line 155.
-(pdftex.def)             Requested size: 354.32288pt x 172.39363pt.
-<./figures/posterior_expected_subtype_thetas.png, id=67, 1410.26875pt x 696.602
-5pt>
+(pdftex.def)             Requested size: 341.77603pt x 188.20265pt.
+<./figures/posterior_expected_subtype_thetas.png, id=67, 1417.295pt x 763.85374
+pt>
 File: ./figures/posterior_expected_subtype_thetas.png Graphic file (type png)
 <use ./figures/posterior_expected_subtype_thetas.png>
 Package pdftex.def Info: ./figures/posterior_expected_subtype_thetas.png  used 
 on input line 161.
-(pdftex.def)             Requested size: 352.56633pt x 174.15019pt.
+(pdftex.def)             Requested size: 354.32288pt x 190.96297pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [2 <./figures/posterior_expected_motive_thetas.png>]
-<./figures/posterior_motive_thetas_variance.png, id=76, 1411.2725pt x 698.61pt>
-
+<./figures/posterior_motive_thetas_variance.png, id=76, 1415.2875pt x 760.8425p
+t>
 File: ./figures/posterior_motive_thetas_variance.png Graphic file (type png)
 <use ./figures/posterior_motive_thetas_variance.png>
 Package pdftex.def Info: ./figures/posterior_motive_thetas_variance.png  used o
 n input line 167.
-(pdftex.def)             Requested size: 352.81726pt x 174.65207pt.
-<./figures/posterior_subtype_thetas_variance.png, id=77, 1410.26875pt x 694.595
-pt>
+(pdftex.def)             Requested size: 353.82101pt x 190.21016pt.
+<./figures/posterior_subtype_thetas_variance.png, id=77, 1416.29124pt x 756.827
+5pt>
 File: ./figures/posterior_subtype_thetas_variance.png Graphic file (type png)
 <use ./figures/posterior_subtype_thetas_variance.png>
 Package pdftex.def Info: ./figures/posterior_subtype_thetas_variance.png  used 
 on input line 173.
-(pdftex.def)             Requested size: 352.56633pt x 173.64832pt.
+(pdftex.def)             Requested size: 354.07195pt x 189.2064pt.
 
-Underfull \vbox (badness 1067) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [3 <./figures/posterior_expected_subtype_thetas.png> <./figures/posterior_moti
-ve_thetas_variance.png> <./figures/posterior_subtype_thetas_variance.png>]
+ve_thetas_variance.png>]
 Underfull \hbox (badness 10000) in paragraph at lines 240--241
 
  []
 
-
+[4 <./figures/posterior_subtype_thetas_variance.png>]
 Underfull \hbox (badness 10000) in paragraph at lines 247--248
 
  []
@@ -690,7 +690,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 252--253
 
  []
 
-[4]
+
 Underfull \hbox (badness 10000) in paragraph at lines 255--256
 
  []
@@ -715,11 +715,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 280--282
 
  []
 
-
-Underfull \vbox (badness 2547) has occurred while \output is active []
-
- [5]
-[6] (./Bayesian_Final_Report.aux)
+[5] [6] (./Bayesian_Final_Report.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -730,11 +726,11 @@ Package rerunfilecheck Info: File `Bayesian_Final_Report.out' has not changed.
 Here is how much of TeX's memory you used:
  13605 strings out of 474116
  213814 string characters out of 5743682
- 1948187 words of memory out of 5000000
+ 1942187 words of memory out of 5000000
  35610 multiletter control sequences out of 15000+600000
  589661 words of font info for 146 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,8n,79p,1018b,557s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,8n,79p,1018b,548s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><
 /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></
@@ -748,7 +744,7 @@ l/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local
 exlive/2024/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/local/texlive/
 2024/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2024/texmf
 -dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on Bayesian_Final_Report.pdf (6 pages, 804649 bytes).
+Output written on Bayesian_Final_Report.pdf (6 pages, 825126 bytes).
 PDF statistics:
  174 PDF objects out of 1000 (max. 8388607)
  130 compressed objects within 2 object streams

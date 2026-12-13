@@ -7,7 +7,13 @@ library(MCMCpack)
 # country_count_mat : matrix where each row is motive/subtype and columns are country.
 # prior_a : matrix of a's for the prior dirichlet distribution for each country.
 get_posterior_parameters <- function(country_count_mat, prior_a) {
-  posterior <- country_count_mat + prior_a
+  prior_matrix <- matrix(nrow=dim(prior_a)[2], ncol=11)
+  
+  for (i in 1:11) {
+    prior_matrix[,i] =  prior_a
+  }
+  
+  posterior <- country_count_mat + prior_matrix
   return(posterior)
 }
 
@@ -26,18 +32,16 @@ event_subtype_sample <- event_subtype_counts_mat[, 2:12]
 # Priors
 
 s <- 1 #A scalar indicating the pull of the posterior mean towards values of mu
-prior_motive_alphas <- matrix(data=0, ncol=length(motive_sample[1,]),nrow=length(motive_sample[,1]))
-prior_subtype_alphas <- matrix(data=0, ncol=length(event_subtype_sample[1,]),nrow=length(event_subtype_sample[,1]))
+#prior_motive_alphas <- matrix(data=0, ncol=length(motive_sample[1,]),nrow=length(motive_sample[,1]))
+#prior_subtype_alphas <- matrix(data=0, ncol=length(event_subtype_sample[1,]),nrow=length(event_subtype_sample[,1]))
+#prior_motive_alphas[,i] <- mu_motives
+#prior_subtype_alphas[,i] <- mu_subtypes
 
-for (i in 1:11) {
-  mu_motives <- rdirichlet(1, matrix(data=1, nrow=length(motive_sample[,1])))
-  prior_motive_alphas[,i] <- mu_motives
-  mu_subtypes <- rdirichlet(1, matrix(data=1, nrow=length(event_subtype_sample[,1])))
-  prior_subtype_alphas[,i] <- mu_subtypes
-}
+mu_motives <- rdirichlet(1, matrix(data=1, nrow=length(motive_sample[,1])))
+mu_subtypes <- rdirichlet(1, matrix(data=1, nrow=length(event_subtype_sample[,1])))
 
-prior_motive_alphas <- s * prior_motive_alphas
-prior_subtype_alphas <- s * prior_subtype_alphas
+prior_motive_alphas <- s * mu_motives
+prior_subtype_alphas <- s * mu_subtypes
 
 motive_posterior_parameters <- get_posterior_parameters(data.matrix(motive_sample), prior_motive_alphas)
 event_subtype_posterior_parameters <- get_posterior_parameters(data.matrix(event_subtype_sample), prior_subtype_alphas)
