@@ -87,7 +87,7 @@
   Baltimore, MD 21218 \\
   \texttt{agrice1@jh.edu} \\
   \And
-  Emily Huang \\
+  Yanqiao (Emily) Huang \\
   Applied Mathematics and Statistics\\
   Johns Hopkins University\\
   Baltimore, MD 21218 \\
@@ -186,6 +186,31 @@ a cleaned, more readable MySQL database. The author uses the database to analyze
 attack volume by country and industry sector. Correlations between specific countries' attack volumes followed geographical and political
 trends, and the attacks were most frequently against the private sector. [6]:\\
 
+\subsection{Bayesian Mothods Previously Used on Cyberattack Research}
+Bayesian methods have been used to forecast breach frequency and severity, predict whether an incident will occur, and assess how an
+ongoing attack may progress.
+
+Wu modeled the frequency and severity of publicly reported U.S. data breaches using records from the Privacy Rights Clearinghouse. 
+The frequency analysis used 79,330 reports, while the severity analysis used 72,973 reports with a recorded number of affected individuals. 
+The author used Bayesian negative binomial regression for monthly breach counts and hierarchical Bayesian Student-$t$ regression for breach size[7].\\
+
+The ability to predict cyber incidents before they occur will help mitigate malicious activities and their impact. Since there is no direct 
+observable before the cyber incident actually happens, the predictive analysis need to be based on non-conventional signals that may or may 
+not be directly related to the potential victim entity. Okutan etc. predicted whether there would be an attack on the day after the time 
+stamp of the signals. The training is done for three attack types separately: Defacement, Denial of Service (DoS), and Malicious Email/URL (MEU). 
+And to provide a comparison, they also trained an additional classiﬁer by considering all of the three attack types. 
+That is, any attack of these types will create a positive instance in the ground truth data. As a summary, they observed that the overall 
+performance of the prediction model is still encouraging when the positive and negative classes follow a uniform distribution. 
+The proposed Bayesian classiﬁer generates very encouraging results to predict cyber ttacks based on the extracted non-conventional attack signals[8]. \\
+
+Xie etc. presented their work on justifying uncertainty modeling for cyber security, and initial evidence indicating that it is a useful approach.  
+They used an attack graph to construct a Bayesian network that infers enterprise network states from imperfect intrusion detection alerts. 
+In a constructed scenario, their sensitivity analysis showed that the model’s inferences were relatively robust to the individual parameter changes tested[9]. \\
+
+Pivarníková ect. focused on the projection of attacks, and defined four stages of attacks. Their aim was the prediction of the final stages,
+provided that the first two stages of the attack are known. For this purpose, they chose Bayesian networks. Simultaneously, they added a 
+condition to the model under which the attacker does not return within the individual stages because BS cannot handle this situation[10]. \\
+
 \section{Frequentist Findings}
 
 \subsection{Investigating Dataset Proportions of Cyber Attacks by Motive and Subtype}
@@ -207,17 +232,64 @@ sabotage-related motives play a larger role than in most of the other countries 
 exploitation of application server subtype accounts for the greatest number of cyberattacks in each country considered in the study with the exception of Italy, Ukraine, and Germany,
 where data attacks account for the greatest number of cyberattacks.
 
+\subsection{Proportion of Countries in Dataset}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.12]{kappa_country_share}
+  \caption{Proportions of reported cyber attacks by motive and by subtype}
+\end{figure}
+
+The results of the proportion of countries in dataset shows that the U.S. accounts for the largest share in both analyses, at about 65\%.
+Simultaneously, every other country accounts for less than 10\% individually.
+
+
 \section{Proposed Bayesian Method}
 
-\subsection{Bayesian Hierarchical Model}
-<Description of Emily's hierarchical model (Emily)>
+\subsection{Hierarchical Dirichlet--Multinomial Model}
+
+We model attack subtypes and motives separately using the same hierarchical structure. Let $j=1,\ldots,11$ index the country groups and let $k=1,\ldots,K$ index the categories. We use $K=10$ for
+attack subtypes and $K=8$ for motives. For country group $j$, let $\mathbf{y}_j=(y_{j1},\ldots,y_{jK})$ denote the observed category counts, with $n_j=\sum_{k=1}^{K}y_{jk}$. Let
+$\boldsymbol{\theta}_j=(\theta_{j1},\ldots,\theta_{jK})$ denote the corresponding probability vector, where $\sum_{k=1}^{K}\theta_{jk}=1$.
+
+\begin{alignat*}{3}
+&\text{Stage I (likelihood)} \quad   && \mathbf{Y}_j \mid n_j,\boldsymbol{\theta}_j &&\sim \operatorname{Multinomial}(n_j,\boldsymbol{\theta}_j),\\
+&\text{Stage II (prior)} \quad       && \boldsymbol{\theta}_j \mid \boldsymbol{\alpha} &&\sim \operatorname{Dirichlet}(\boldsymbol{\alpha}),\\
+&\text{Stage III (hyperprior)} \quad && \boldsymbol{\mu} &&\sim \operatorname{Dirichlet}(\mathbf{1}_K), \quad \boldsymbol{\alpha}=s\boldsymbol{\mu}, \quad s>0\text{ fixed}.
+\end{alignat*}
+
+Here $\mathbf{1}_K$ is the $K$-dimensional vector of ones.
+The vector $\boldsymbol{\mu}$ is the shared prior mean, and
+$s$ is the concentration parameter. Conditional on
+$\boldsymbol{\alpha}$, the country-specific probability vectors
+are independent and share the same Dirichlet prior.
+
+By Dirichlet--multinomial conjugacy, the conditional posterior is
+\[
+\boldsymbol{\theta}_j \mid \mathbf{y}_j,\boldsymbol{\mu},s
+\sim \operatorname{Dirichlet}(\mathbf{y}_j+s\boldsymbol{\mu}).
+\]
+
+Since $\sum_{k=1}^{K}(y_{jk}+s\mu_k)=n_j+s$, the conditional
+posterior mean for category $k$ is
+\begin{align*}
+\operatorname{E}[\theta_{jk}\mid\mathbf{y}_j,\boldsymbol{\mu},s]
+ &= \frac{y_{jk}+s\mu_k}{n_j+s}\\
+ &= \frac{n_j}{n_j+s}\frac{y_{jk}}{n_j}
+    + \frac{s}{n_j+s}\mu_k, \qquad n_j>0.
+\end{align*}
+
+The conditional posterior mean is a weighted average of the observed
+country-specific proportion and the shared prior mean. For a fixed
+$s$, the shared prior receives more weight in country groups with
+fewer recorded events.
 
 \subsection{Bayesian Models Used}
 <Mention priors, the sampling model, and the predictive distribution and parameters (Samaira)>
 
 \subsection{Monte Carlo (MC) Approximation}
 
-Because the dirichlet distribution is conjugate for the multinomial sampling model [7], the posterior distribution for the model is a well-defined dirichlet distribution. This
+Because the dirichlet distribution is conjugate for the multinomial sampling model [11], the posterior distribution for the model is a well-defined dirichlet distribution. This
 means that the MC method can be used to sample from the posterior motive and subtype proportion posteriors for each country. The following method was used:
 \begin{itemize}
 \item The necessary posterior parameters were obtained (see the "Bayesian Models" section above). For a given country, this is an array $\alpha$ containing the number of attacks in the country with each motive or event subtype.
@@ -475,7 +547,15 @@ the data.
 
 [6] Aiello, B. B. (2018). Analyzing Global Cyber Attack Correlates Through an Open Database. \url{https://www.proquest.com/dissertations-theses/analyzing-global-cyber-attack-correlates-through/docview/2838438776/se-2}.
 
-[7] Tu, S. The Dirichlet-Multinomial and Dirichlet-Categorical Models for Bayesian Inference. \url{https://stephentu.github.io/writeups/dirichlet-conjugate-prior.pdf}.
+[7] Wu, H. (2026). Forecasting Cyber Breach Risk: Bayesian Models of Cyberattack Frequency and Severity. American Journal of Student Research. \url{https://doi.org/10.70251/HYJR2348.45139153}.
+
+[8] Okutan, A., Yang, S. J., \& McConky, K. (2017). Predicting Cyber Attacks with Bayesian Networks Using Unconventional Signals. Proceedings of the 12th Annual Cyber and Information Security Research Conference. \url{https://doi.org/10.1145/3064814.3064823}.
+
+[9] Xie, P., Li, J. H., Ou, X., Liu, P., \& Levy, R. (2010). Using Bayesian Networks for Cyber Security Analysis. Proceedings of the 2010 IEEE/IFIP International Conference on Dependable Systems and Networks. \url{https://doi.org/10.1109/DSN.2010.5544924}.
+
+[10] Pivarníková, M., Sokol, P., \& Bajtoš, T. (2020). Early-Stage Detection of Cyber Attacks. Information. \url{https://doi.org/10.3390/info11120560}.
+
+[11] Tu, S. The Dirichlet-Multinomial and Dirichlet-Categorical Models for Bayesian Inference. \url{https://stephentu.github.io/writeups/dirichlet-conjugate-prior.pdf}.
 
 [8] Converting excel files into LaTeX tables \url{tableconvert.com/excel-to-latex}
 }
