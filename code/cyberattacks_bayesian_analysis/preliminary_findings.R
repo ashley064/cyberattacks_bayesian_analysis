@@ -63,9 +63,12 @@ while (i <= num_countries) {
   #Get 1000 posterior motive samples from this country
   motive_posterior_samples <- rdirichlet(1000, motive_posterior_parameters[,i])
   
-  # make bloxplot for this country
+  # make bloxplots for this country
   motive_post_samples_dataframe <- data.frame(motive_posterior_samples)
   boxplot(motive_post_samples_dataframe, main=paste("Motive distribution", labels[i]), names = motive_legend_labels)
+  
+  subtype_post_samples_dataframe <- data.frame(subtype_posterior_samples)
+  boxplot(subtype_post_samples_dataframe, main=paste("Subtype distribution", labels[i]), names = subtype_legend_labels)
   
   j <- 1
   while (j <= num_motives) {
@@ -194,5 +197,14 @@ for(i in 1:8) {
   for(j in 1:11) {
     mat_confidence[motive_index[i], j] <- mat_motive_thetas[i, j] - 1.96*mat_motive_vars[i, j]
     mat_confidence[motive_index[i] + 1, j] <- mat_motive_thetas[i, j] + 1.96*mat_motive_vars[i, j]
+  }
+}
+
+mat_confidence1 <- matrix(nrow=22, ncol=11)
+subtype_index <- c(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21)
+for(i in 1:11) {
+  for(j in 1:11) {
+    mat_confidence1[subtype_index[i], j] <- mat_subtype_thetas[i, j] - 1.96*mat_subtype_vars[i, j]
+    mat_confidence1[subtype_index[i] + 1, j] <- mat_subtype_thetas[i, j] + 1.96*mat_subtype_vars[i, j]
   }
 }
