@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.29)  14 DEC 2026 10:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.29)  14 DEC 2026 16:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -181,6 +181,32 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@float@everytoks=\toks27
 \@floatcapt=\box55
 )
+(/usr/local/texlive/2024/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.st
+y
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PD
+F (HO)
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/local/texlive/2024/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+)))
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+))
 (/usr/local/texlive/2024/texmf-dist/tex/latex/base/inputenc.sty
 Package: inputenc 2021/02/14 v1.3d Input encoding file
 \inpenc@prehook=\toks28
@@ -386,9 +412,6 @@ File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
 
-(/usr/local/texlive/2024/texmf-dist/tex/latex/graphics-def/pdftex.def
-File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
-)
 (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
@@ -402,18 +425,6 @@ Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
 )
 (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
-
-(/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/graphics.sty
-Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
-
-(/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/trig.sty
-Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
-)
-(/usr/local/texlive/2024/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
-File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
-)
-Package graphics Info: Driver file: pdftex.def on input line 107.
-)
 \Gin@req@height=\dimen181
 \Gin@req@width=\dimen182
 )
@@ -425,24 +436,24 @@ File: l3backend-pdftex.def 2024-02-20 L3 backend support: PDF output (pdfTeX)
 (./Bayesian_Final_Report.aux)
 \openout1 = `Bayesian_Final_Report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 103.
+LaTeX Font Info:    ... okay on input line 103.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 103.
+LaTeX Font Info:    ... okay on input line 103.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 103.
+LaTeX Font Info:    ... okay on input line 103.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 103.
+LaTeX Font Info:    ... okay on input line 103.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 103.
+LaTeX Font Info:    ... okay on input line 103.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 103.
+LaTeX Font Info:    ... okay on input line 103.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 103.
+LaTeX Font Info:    ... okay on input line 103.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 103.
+LaTeX Font Info:    ... okay on input line 103.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 103.
+LaTeX Font Info:    ... okay on input line 103.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -510,31 +521,6 @@ LaTeX Font Info:    ... okay on input line 99.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring OFF on input line 99.
-(./Bayesian_Final_Report.out) (./Bayesian_Final_Report.out)
-\@outlinefile=\write3
-\openout3 = `Bayesian_Final_Report.out'.
-
-LaTeX Info: Redefining \microtypecontext on input line 99.
-Package microtype Info: Applying patch `item' on input line 99.
-Package microtype Info: Applying patch `toc' on input line 99.
-Package microtype Info: Applying patch `eqnum' on input line 99.
-Package microtype Info: Applying patch `footnote' on input line 99.
-Package microtype Info: Applying patch `verbatim' on input line 99.
-Package microtype Info: Generating PDF output.
-Package microtype Info: Character protrusion enabled (level 2).
-Package microtype Info: Using default protrusion set `alltext'.
-Package microtype Info: Automatic font expansion enabled (level 2),
-(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
-Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 99.
-Package microtype Info: No adjustment of tracking.
-Package microtype Info: No adjustment of interword spacing.
-Package microtype Info: No adjustment of character kerning.
-
-(/usr/local/texlive/2024/texmf-dist/tex/latex/microtype/mt-ptm.cfg
-File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
-)
 (/usr/local/texlive/2024/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count306
@@ -557,11 +543,37 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
+Package hyperref Info: Link coloring OFF on input line 103.
+
+(./Bayesian_Final_Report.out) (./Bayesian_Final_Report.out)
+\@outlinefile=\write3
+\openout3 = `Bayesian_Final_Report.out'.
+
+LaTeX Info: Redefining \microtypecontext on input line 103.
+Package microtype Info: Applying patch `item' on input line 103.
+Package microtype Info: Applying patch `toc' on input line 103.
+Package microtype Info: Applying patch `eqnum' on input line 103.
+Package microtype Info: Applying patch `footnote' on input line 103.
+Package microtype Info: Applying patch `verbatim' on input line 103.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+LaTeX Info: Redefining \showhyphens on input line 103.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/microtype/mt-ptm.cfg
+File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
+)
 (/usr/local/texlive/2024/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 103
+LaTeX Font Info:    Trying to load font information for U+msa on input line 107
 .
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -570,7 +582,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/local/texlive/2024/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 103
+LaTeX Font Info:    Trying to load font information for U+msb on input line 107
 .
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -580,7 +592,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 1
-03.
+07.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
@@ -590,7 +602,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for T1+phv on input line 11
-3.
+8.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
@@ -600,12 +612,12 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 10000) in paragraph at lines 118--123
+Underfull \hbox (badness 10000) in paragraph at lines 123--128
 
  []
 
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-26.
+31.
 (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [1
@@ -614,12 +626,12 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 {/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
 al/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/texlive/2024
 /texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 143--147
+Underfull \hbox (badness 10000) in paragraph at lines 148--152
 
  []
 
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 179--183
+Underfull \hbox (badness 10000) in paragraph at lines 184--188
 
  []
 
@@ -627,10 +639,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 179--183
 File: ./figures/frequentist_motive_thetas.png Graphic file (type png)
 <use ./figures/frequentist_motive_thetas.png>
 Package pdftex.def Info: ./figures/frequentist_motive_thetas.png  used on input
- line 189.
+ line 194.
 (pdftex.def)             Requested size: 479.28946pt x 232.36755pt.
 
-Overfull \hbox (81.80447pt too wide) in paragraph at lines 189--190
+Overfull \hbox (81.80447pt too wide) in paragraph at lines 194--195
  [][] 
  []
 
@@ -638,10 +650,10 @@ Overfull \hbox (81.80447pt too wide) in paragraph at lines 189--190
 File: ./figures/frequentist_subtype_thetas.png Graphic file (type png)
 <use ./figures/frequentist_subtype_thetas.png>
 Package pdftex.def Info: ./figures/frequentist_subtype_thetas.png  used on inpu
-t line 195.
+t line 200.
 (pdftex.def)             Requested size: 474.2707pt x 235.88066pt.
 
-Overfull \hbox (76.78572pt too wide) in paragraph at lines 195--196
+Overfull \hbox (76.78572pt too wide) in paragraph at lines 200--201
  [][] 
  []
 
@@ -650,109 +662,144 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [3 <./figures/frequentist_motive_thetas.png>] [4 <./figures/frequentist_subtyp
 e_thetas.png>]
-<./figures/posterior_expected_motive_thetas.png, id=113, 1367.1075pt x 752.8125
+<./figures/posterior_expected_motive_thetas.png, id=113, 1331.97626pt x 654.445
 pt>
 File: ./figures/posterior_expected_motive_thetas.png Graphic file (type png)
 <use ./figures/posterior_expected_motive_thetas.png>
 Package pdftex.def Info: ./figures/posterior_expected_motive_thetas.png  used o
-n input line 255.
-(pdftex.def)             Requested size: 341.77603pt x 188.20265pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [5]
-<./figures/posterior_expected_subtype_thetas.png, id=126, 1417.295pt x 763.8537
-4pt>
+n input line 260.
+(pdftex.def)             Requested size: 332.99324pt x 163.61084pt.
+<./figures/posterior_expected_subtype_thetas.png, id=114, 1260.71pt x 660.4675p
+t>
 File: ./figures/posterior_expected_subtype_thetas.png Graphic file (type png)
 <use ./figures/posterior_expected_subtype_thetas.png>
 Package pdftex.def Info: ./figures/posterior_expected_subtype_thetas.png  used 
-on input line 261.
-(pdftex.def)             Requested size: 354.32288pt x 190.96297pt.
-<./figures/posterior_motive_thetas_variance.png, id=127, 1415.2875pt x 760.8425
+on input line 266.
+(pdftex.def)             Requested size: 315.17673pt x 165.11647pt.
+ [5 <./figures/posterior_expected_motive_thetas.png>]
+<./figures/posterior_motive_thetas_variance.png, id=129, 1320.935pt x 657.45625
 pt>
 File: ./figures/posterior_motive_thetas_variance.png Graphic file (type png)
 <use ./figures/posterior_motive_thetas_variance.png>
 Package pdftex.def Info: ./figures/posterior_motive_thetas_variance.png  used o
-n input line 267.
-(pdftex.def)             Requested size: 353.82101pt x 190.21016pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [6 <./figures/posterior_expected_motive_thetas.png> <./figures/posterior_expec
-ted_subtype_thetas.png>]
-<./figures/posterior_subtype_thetas_variance.png, id=136, 1416.29124pt x 756.82
-75pt>
+n input line 272.
+(pdftex.def)             Requested size: 330.23294pt x 164.36366pt.
+<./figures/posterior_subtype_thetas_variance.png, id=130, 1259.70625pt x 665.48
+625pt>
 File: ./figures/posterior_subtype_thetas_variance.png Graphic file (type png)
 <use ./figures/posterior_subtype_thetas_variance.png>
 Package pdftex.def Info: ./figures/posterior_subtype_thetas_variance.png  used 
-on input line 273.
-(pdftex.def)             Requested size: 354.07195pt x 189.2064pt.
+on input line 278.
+(pdftex.def)             Requested size: 314.9258pt x 166.37115pt.
+<./figures/subtype_boxplots.png, id=131, 901.3675pt x 506.89375pt>
+File: ./figures/subtype_boxplots.png Graphic file (type png)
+<use ./figures/subtype_boxplots.png>
+Package pdftex.def Info: ./figures/subtype_boxplots.png  used on input line 284
+.
+(pdftex.def)             Requested size: 450.68263pt x 253.44626pt.
 
-Underfull \vbox (badness 1371) has occurred while \output is active []
+Overfull \hbox (53.19765pt too wide) in paragraph at lines 284--285
+ [][] 
+ []
 
- [7 <./figures/posterior_motive_thetas_variance.png> <./figures/posterior_subty
-pe_thetas_variance.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 340--341
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [6 <./figures/posterior_expected_subtype_thetas.png> <./figures/posterior_moti
+ve_thetas_variance.png> <./figures/posterior_subtype_thetas_variance.png>]
+File: ./figures/subtype_boxplots.png Graphic file (type png)
+<use ./figures/subtype_boxplots.png>
+Package pdftex.def Info: ./figures/subtype_boxplots.png  used on input line 290
+.
+(pdftex.def)             Requested size: 450.68263pt x 253.44626pt.
+
+Overfull \hbox (53.19765pt too wide) in paragraph at lines 290--291
+ [][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7 <./figures/subtype_boxplots.png>] [8]
+Overfull \hbox (120.68938pt too wide) in paragraph at lines 338--358
+ [][] 
+ []
+
+
+Overfull \hbox (128.26935pt too wide) in paragraph at lines 363--389
+ [][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9
+
+]
+[10]
+Underfull \hbox (badness 10000) in paragraph at lines 395--396
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 355--356
+Underfull \hbox (badness 10000) in paragraph at lines 410--411
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 357--363
+Underfull \hbox (badness 10000) in paragraph at lines 412--418
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 364--365
-
- []
-
-[8]
-Underfull \hbox (badness 10000) in paragraph at lines 375--376
+Underfull \hbox (badness 10000) in paragraph at lines 419--420
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 377--379
+Underfull \hbox (badness 10000) in paragraph at lines 431--432
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 380--382
+Underfull \hbox (badness 10000) in paragraph at lines 433--435
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 383--386
+Underfull \hbox (badness 10000) in paragraph at lines 436--438
 
  []
 
-[9]
-Underfull \hbox (badness 10000) in paragraph at lines 420--421
+[11
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 439--442
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 476--477
 \T1/cmtt/m/n/9 proquest . com / dissertations-[]theses / analyzing-[]global-[]c
 yber-[]attack-[]correlates-[]through /
  []
 
-[10] (./Bayesian_Final_Report.aux)
+[12] (./Bayesian_Final_Report.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
  ***********
 Package rerunfilecheck Info: File `Bayesian_Final_Report.out' has not changed.
-(rerunfilecheck)             Checksum: A843A8F0CD8151BD99D7C0DDDEB821E4;3435.
+(rerunfilecheck)             Checksum: CE9ED2E147C3A31316AE9E415B892A8B;3445.
  ) 
 Here is how much of TeX's memory you used:
- 13746 strings out of 474116
- 216139 string characters out of 5743682
- 1946187 words of memory out of 5000000
- 35673 multiletter control sequences out of 15000+600000
- 598694 words of font info for 198 fonts, out of 8000000 for 9000
+ 13837 strings out of 474116
+ 218616 string characters out of 5743682
+ 1974187 words of memory out of 5000000
+ 35745 multiletter control sequences out of 15000+600000
+ 598824 words of font info for 200 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,8n,79p,1018b,547s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,8n,95p,1018b,547s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><
 /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></
@@ -767,10 +814,10 @@ exlive/2024/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb></usr/local/tex
 live/2024/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/local/texlive/20
 24/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2024/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on Bayesian_Final_Report.pdf (10 pages, 1167212 bytes).
+Output written on Bayesian_Final_Report.pdf (12 pages, 1014696 bytes).
 PDF statistics:
- 251 PDF objects out of 1000 (max. 8388607)
- 197 compressed objects within 2 object streams
- 39 named destinations out of 1000 (max. 500000)
- 43199 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 268 PDF objects out of 1000 (max. 8388607)
+ 209 compressed objects within 3 object streams
+ 45 named destinations out of 1000 (max. 500000)
+ 43204 words of extra memory for PDF output out of 51595 (max. 10000000)
 

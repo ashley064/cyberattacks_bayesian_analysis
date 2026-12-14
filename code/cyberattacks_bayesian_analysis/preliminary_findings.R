@@ -65,10 +65,12 @@ while (i <= num_countries) {
   
   # make bloxplots for this country
   motive_post_samples_dataframe <- data.frame(motive_posterior_samples)
-  boxplot(motive_post_samples_dataframe, main=paste("Motive distribution", labels[i]), names = motive_legend_labels)
+  motive_abbreviations <- c("P", "S", "PE", "IE", "F", "R", "PAk", "Udt")
+  boxplot(motive_post_samples_dataframe, main=paste("Motive distribution", labels[i]), names = motive_abbreviations)
   
   subtype_post_samples_dataframe <- data.frame(subtype_posterior_samples)
-  boxplot(subtype_post_samples_dataframe, main=paste("Subtype distribution", labels[i]), names = subtype_legend_labels)
+  attack_subtypes_abbreviations <- c("MM", "EDoS", "IDoS", "DA", "PA","EoS", "EoEH", "EoNI", "EoAS","EoDT", "Udt")
+  boxplot(subtype_post_samples_dataframe, main=paste("Subtype distribution", labels[i]), names = attack_subtypes_abbreviations)
   
   j <- 1
   while (j <= num_motives) {
@@ -208,3 +210,6 @@ for(i in 1:11) {
     mat_confidence1[subtype_index[i] + 1, j] <- mat_subtype_thetas[i, j] + 1.96*mat_subtype_vars[i, j]
   }
 }
+
+write.csv(mat_confidence, file="motive_confidence_intervals.csv")
+write.csv(mat_confidence1, file="subtype_confidence_intervals.csv")

@@ -24,7 +24,11 @@
 % 7. "education" option is used for the Education Track
   \usepackage[education]{neurips_2026}
   \usepackage{amsmath}
+%Captioning figures in .tex: https://tex.stackexchange.com/questions/128185/how-to-give-floats-figures-titles
+%Dealing with floats in .tex: https://tex.stackexchange.com/questions/16207/image-from-includegraphics-showing-up-in-wrong-location
   \usepackage{float}
+%PDF landscape: tex.stackexchange.com/questions/337/how-to-change-certain-pages-into-landscape-portrait-mode
+  \usepackage{pdflscape}
 
 % After being accepted, the authors should add "final" behind the track to compile a camera-ready version.
 % 1. Main Track
@@ -106,10 +110,11 @@
 
 This study uses data from the University of Maryland's Cyberevent Database [1] and a hierarchical bayesian modeling approach to generate posterior distributions
 for 11 country labels. Next, the posterior distributions for Russia, the United States, and Ukraine are utilized to create two types of predictive distributions for
-each of these countries: one for attack motives and another for attack subtypes. Results indicate that Russia and Ukraine are most likely to fall victim to protest-motivated 
-attacks (52.9\% and 36.4\% probability, respectfully), while the United States and Ukraine are most likely to fall victim to financially-motivated attacks (72\% probability).
-Results also that Russia and the United States are most likely to fall victim to exploitation of application server attacks (41.6\% and 49.1\% probability, respectfully), while 
-Ukraine is most likely to fall victim to data attacks (35.7\% probability).
+each of these countries: one for attack motives and another for attack subtypes. Results indicate that Russia is most likely to fall victim to protest-related attacks
+(54.9\% probability) and Ukraine is most likely to fall victim to sabotage (35.9\% probability) and protest (35.5\% probability) motivated
+attacks, while the United States is most likely to fall victim to financially-motivated attacks (73.7\% probability). 
+Results also that Russia and the United States are most likely to fall victim to exploitation of application server attacks (44.2\% and 49.4\% probability, respectfully), 
+while Ukraine is most likely to fall victim to data attacks (45.4\% probability).
 
 \end{abstract}
 
@@ -183,17 +188,17 @@ trends, and the attacks were most frequently against the private sector. [6]:\\
 
 \section{Frequentist Findings}
 
-\subsection{Investigating Prior Proportions of Cyber Attacks by Motive and Subtype}
+\subsection{Investigating Dataset Proportions of Cyber Attacks by Motive and Subtype}
 \begin{figure}[H]
   \centering
   \includegraphics[scale=0.5]{frequentist_motive_thetas}
-  \caption{Prior proportions of cyberattacks by motive for each country}
+  \caption{The proportion of cyberattacks classified as each motive by country}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[scale=0.5]{frequentist_subtype_thetas}
-  \caption{Prior proportions of cyberattacks by subtype for each country}
+  \caption{The proportion of cyberattacks classified as each subtype by country}
 \end{figure}
 
 The results from the figure of prior proportions of cyberattacks by motive for each country reveals that the financial motives account for the greatest number of 
@@ -274,82 +279,132 @@ States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as
   \caption{The variance of Monte Carlo $\theta$ samples for each attack subtype by country}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{subtype_boxplots.png}
+  \caption{Box plots for the posterior subtype distributions for Russia, the United States,and Ukraine}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{subtype_boxplots.png}
+  \caption{Box plots for the posterior motive distributions for Russia, the United States,and Ukraine}
+\end{figure}
+
 \subsection{Tables}
-% Table format used from third example in the following resource: https://www.overleaf.com/learn/latex/Tables
 
 \begin{figure}[H]
-\begin{center}
-\begin{tabular}{||c c c c||}
-  \hline
-  Motive & Russia & United States & Ukraine \\ [0.5ex]
-  \hline \hline 
-  Protest & 0.529 & 0.028 & 0.364 \\
-  \hline
-  Sabotage & 0.118 & 0.006 & 0.281 \\
-  \hline
-  Political-Espionage & 0.082 & 0.022 & 0.196 \\
-  \hline
-  Industrial-Espionage & 0.002 & 0.005 & 0.000 \\
-  \hline
-  Financial & 0.106 & 0.720 & 0.057 \\
-  \hline
-  Reputation & 0.000 & 0.000 & 0.000 \\
-  \hline
-  Personal Attack & 0.000 & 0.006 & 0.000 \\
-  \hline
-  Undetermined & 0.163 & 0.212 & 0.102 \\
-\end{tabular}
-\end{center}
-\caption{Predictive probability of a cyberattack being of a particular motive by country (rounded to 3 d.p.)}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+        ~ & Russia & USA & Ukraine \\ \hline
+        MM & 0.186 & 0.055 & 0.107 \\ \hline
+        EDoS & 0 & 0 & 0 \\ \hline
+        IDoS & 0 & 0 & 0 \\ \hline
+        DA & 0.157 & 0.245 & 0.454 \\ \hline
+        PA & 0.017 & 0.003 & 0.014 \\ \hline
+        EoS & 0.017 & 0.017 & 0.014 \\ \hline
+        EoEH & 0.058 & 0.113 & 0.193 \\ \hline
+        EoNI & 0.023 & 0.005 & 0 \\ \hline
+        EoAS & 0.442 & 0.494 & 0.129 \\ \hline
+        EoDT & 0 & 0.003 & 0.007 \\ \hline
+        Udt & 0.099 & 0.064 & 0.082 \\ \hline
+    \end{tabular}
+    \caption{Predictive probability of a cyberattack being of a particular subtype by country (rounded to 3 d.p.) (excel translated to LaTeX using
+    resource [8])}
 \end{figure}
 
 \begin{figure}[H]
-\begin{center}
-\begin{tabular}{||c c c c||}
-  \hline
-  Event Subtype & Russia & United States & Ukraine \\ [0.5ex]
-  \hline \hline 
-  Message Manipulation & 0.180 & 0.060 & 0.107 \\
-  \hline
-  External Denial of Services & 0.000 & 0.000 & 0.004 \\
-  \hline
-  Internal Denial of Services & 0.000 & 0.000 & 0.000 \\
-  \hline
-  Data Attack & 0.154 & 0.245 & 0.357 \\
-  \hline
-  Physical Attack & 0.009 & 0.004 & 0.018 \\
-  \hline
-  Exploitation of Sensors & 0.020 & 0.016& 0.011 \\
-  \hline
-  Exploitation of End Host & 0.081 & 0.112 & 0.214 \\
-  \hline
-  Exploitation of Network Infrastructure & 0.032 & 0.004 & 0.014 \\
-  \hline
-  Exploitation of Application Server & 0.416 & 0.491 & 0.171 \\
-  \hline 
-  Exploitation of Data in Transit & 0.006 & 0.004 & 0.004 \\
-  \hline
-  Undetermined & 0.102 & 0.064 & 0.100
-\end{tabular}
-\end{center}
-\caption{Predictive probability of a cyberattack being of a particular subtype by country (rounded to 3 d.p.)}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+        ~ & Russia & USA & Ukraine \\ \hline
+        P & 0.549 & 0.029 & 0.355 \\ \hline
+        S & 0.102 & 0.007 & 0.359 \\ \hline
+        PE & 0.086 & 0.019 & 0.168 \\ \hline
+        IE & 0.004 & 0.004 & 0.002 \\ \hline
+        F & 0.096 & 0.737 & 0.031 \\ \hline
+        R & 0 & 0.001 & 0 \\ \hline
+        PAk & 0 & 0.004 & 0 \\ \hline
+        Udt & 0.163 & 0.199 & 0.085 \\ \hline
+    \end{tabular}
+    \caption{Predictive probability of a cyberattack having a particular motive by country (rounded to 3 d.p.) (excel translated to LaTeX using 
+        resource [8])}
 \end{figure}
-  
+
+\begin{landscape}
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+        ~ & USA & UK & Undetermined & Russia & Italy & Ukraine & Canada & India & France & AUS & Germany \\ \hline
+        P Lower & 0.027975027 & 0.048674708 & 0.031079431 & 0.541306229 & 0.218534759 & 0.36151546 & 0.058850884 & 0.117809108 & 0.059081118 & 0.011606425 & 0.087291227 \\ \hline
+        P Higher & 0.027988156 & 0.048895037 & 0.031255734 & 0.543089996 & 0.219875783 & 0.363526975 & 0.059348392 & 0.118852118 & 0.059696259 & 0.011750861 & 0.088323161 \\ \hline
+        S Lower & 0.00721718 & 0.011270026 & 0.021171155 & 0.103927074 & 0.004326142 & 0.304024589 & 0.000392458 & 0.036909581 & 0.025359262 & 0.009213663 & 0.013474426 \\ \hline
+        S Higher & 0.007220325 & 0.011320239 & 0.021293421 & 0.104646534 & 0.004357839 & 0.305776805 & 0.000396753 & 0.037277894 & 0.025635469 & 0.009310988 & 0.013638687 \\ \hline
+        PE Lower & 0.019152644 & 0.039386344 & 0.139653762 & 0.064420075 & 0.025185759 & 0.182881897 & 0.027123438 & 0.041634854 & 0.019462004 & 0.026499362 & 0.099794688 \\ \hline
+        PE Higher & 0.019161492 & 0.039554134 & 0.140392014 & 0.064939163 & 0.025393524 & 0.184075311 & 0.027341086 & 0.042036399 & 0.01968047 & 0.026795321 & 0.101002292 \\ \hline
+        IE Lower & 0.005031608 & 0.003435082 & 0.010505878 & 0.003874817 & 0.004373138 & 0.000135978 & 0.000163535 & 0.012209338 & 0.002935268 & 0.006034713 & 0.050947655 \\ \hline
+        IE Higher & 0.005034035 & 0.003450206 & 0.010567505 & 0.003902588 & 0.00440954 & 0.000136998 & 0.000165366 & 0.012329314 & 0.002966553 & 0.006108389 & 0.051572293 \\ \hline
+        F Lower & 0.729184892 & 0.598410052 & 0.575049513 & 0.121334207 & 0.606237052 & 0.036458369 & 0.680057656 & 0.472667296 & 0.638996795 & 0.642250983 & 0.56001007 \\ \hline
+        F Higher & 0.729279086 & 0.599540661 & 0.576518486 & 0.122131223 & 0.608193979 & 0.03675176 & 0.682017965 & 0.475067978 & 0.641684644 & 0.644838121 & 0.563299714 \\ \hline
+        R Lower & 0.000970079 & 9.78E-05 & 0.003193032 & 0.000212325 & 0.000210132 & 0.000199697 & 0.002382778 & 0.002536871 & 0.00295696 & 0.00317436 & 0.000329772 \\ \hline
+        R Higher & 0.000970544 & 9.83E-05 & 0.003211982 & 0.000214118 & 0.000211863 & 0.000201924 & 0.002402066 & 0.0025596 & 0.00298809 & 0.003211944 & 0.000334095 \\ \hline
+        PAk lower & 0.006614898 & 0.02833158 & 0.010629849 & 0.000198769 & 0.000225919 & 0.000209251 & 0.002468256 & 0.00266338 & 0.002948541 & 0.009462756 & 0.000347055 \\ \hline
+        PAk higher & 0.006617941 & 0.028448298 & 0.010693723 & 0.000200769 & 0.0002276 & 0.000211416 & 0.00248888 & 0.002688568 & 0.002980666 & 0.009576759 & 0.000352395 \\ \hline
+        Udt lower & 0.203752311 & 0.269070422 & 0.206900477 & 0.162303224 & 0.138604014 & 0.111520696 & 0.226416241 & 0.310343028 & 0.245234137 & 0.288966027 & 0.183668375 \\ \hline
+        Udt higher & 0.203829781 & 0.270017088 & 0.207884037 & 0.163298889 & 0.139632956 & 0.112372874 & 0.227984247 & 0.312414671 & 0.247393764 & 0.291199327 & 0.185614095 \\ \hline
+    \end{tabular}
+    \caption{The higher and lower 95\% confidence intervals for each attack motive by country (excel converted into LaTeX using resource [8])}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+        ~ & USA & UK & Undetermined & Russia & Italy & Ukraine & Canada & India & France & AUS & Germany \\ \hline
+        MM lower & 0.057844486 & 0.079038883 & 0.075310099 & 0.167584598 & 0.07621844 & 0.099299078 & 0.043580585 & 0.195897155 & 0.051432549 & 0.053015554 & 0.032526956 \\ \hline
+        MM higher & 0.057867831 & 0.079370219 & 0.075690833 & 0.169249703 & 0.076865563 & 0.100553288 & 0.043952041 & 0.197423453 & 0.051941835 & 0.053550583 & 0.032935213 \\ \hline
+        EDoS  lower & 4.66E-06 & 4.09E-05 & 4.26E-05 & 0.000125894 & 8.87E-05 & 0.000142114 & 0.000113917 & 0.000100563 & 0.000133377 & 0.00012076 & 0.00015021 \\ \hline
+        EDoS higher & 4.66E-06 & 4.10E-05 & 4.28E-05 & 0.000127112 & 8.95E-05 & 0.000144377 & 0.000114971 & 0.000101436 & 0.000135415 & 0.000121787 & 0.000152872 \\ \hline
+        IDoS lower & 1.05E-05 & 0.000102157 & 0.000132635 & 0.000269879 & 0.000181297 & 0.000271424 & 0.000231973 & 0.000205265 & 0.000305095 & 0.000260549 & 0.000310869 \\ \hline
+        IDoS higher & 1.05E-05 & 0.000102575 & 0.000133519 & 0.000272528 & 0.000182635 & 0.00027415 & 0.000234201 & 0.000206967 & 0.000308068 & 0.000263116 & 0.000314571 \\ \hline
+        DA lower & 0.242177238 & 0.252412424 & 0.083795403 & 0.158140846 & 0.445339932 & 0.401412982 & 0.357911809 & 0.172374243 & 0.36884958 & 0.214577593 & 0.406982856 \\ \hline
+        DA higher & 0.242263461 & 0.253249224 & 0.084261864 & 0.159633801 & 0.447457443 & 0.404892982 & 0.359775742 & 0.173751193 & 0.371488356 & 0.216419422 & 0.410325402 \\ \hline
+        PA lower & 0.003788331 & 0.005764019 & 0.000186563 & 0.020418504 & 0.000284786 & 0.01788889 & 0.006864157 & 0.045195691 & 0.005981602 & 0.003198451 & 0.006766627 \\ \hline
+        PA higher & 0.003790005 & 0.005789295 & 0.000187492 & 0.020654603 & 0.000287749 & 0.018140646 & 0.006921063 & 0.045663346 & 0.006046574 & 0.003237725 & 0.006850801 \\ \hline
+        EoS lower & 0.016280335 & 0.003470828 & 0.010439328 & 0.020314494 & 0.004729484 & 0.007449931 & 0.006648835 & 0.007650465 & 0.000345683 & 0.005705061 & 0.003466411 \\ \hline
+        EoS higher & 0.016287936 & 0.003487415 & 0.010501151 & 0.020534676 & 0.004772832 & 0.00755845 & 0.006704964 & 0.007728119 & 0.000354757 & 0.005771925 & 0.00351453 \\ \hline
+        EoEH lower & 0.113708906 & 0.111806182 & 0.207314708 & 0.069566448 & 0.044386316 & 0.179844841 & 0.071104691 & 0.075226601 & 0.037325098 & 0.094418208 & 0.097620827 \\ \hline
+        EoEH higher & 0.113752879 & 0.112232319 & 0.208218139 & 0.070306757 & 0.044781218 & 0.181943707 & 0.071660681 & 0.075824318 & 0.037753303 & 0.095388813 & 0.098772183 \\ \hline
+        EoNI lower & 0.004540576 & 0.005524113 & 0.027921902 & 0.014532682 & 0.002199812 & 0.011089649 & 0.004288542 & 0.007273565 & 0.005752291 & 0.011026967 & 0.00328697 \\ \hline
+        EoNI higher & 0.004542457 & 0.005547502 & 0.028096027 & 0.014700998 & 0.002218054 & 0.011263344 & 0.004321033 & 0.007337688 & 0.005816266 & 0.011152626 & 0.003327284 \\ \hline
+        EoAS lower & 0.492163707 & 0.480666122 & 0.458014028 & 0.437501168 & 0.365897833 & 0.169617422 & 0.445602651 & 0.440922697 & 0.447865041 & 0.536062903 & 0.366540116 \\ \hline
+        EoAS higher & 0.492274937 & 0.481765176 & 0.45933628 & 0.440278318 & 0.367924539 & 0.171558838 & 0.44744539 & 0.443151452 & 0.450754208 & 0.53889438 & 0.369666788 \\ \hline
+        EoDT lower & 0.003529176 & 0.005754825 & 0.019278541 & 0.00605557 & 0.000283712 & 0.007306779 & 0.000314177 & 0.005351488 & 0.003148669 & 0.002967118 & 0.010271515 \\ \hline
+        EoDT higher & 0.003530894 & 0.005779342 & 0.01939163 & 0.006121109 & 0.000286133 & 0.007407062 & 0.000317206 & 0.005404411 & 0.003182555 & 0.002997122 & 0.010397602 \\ \hline
+        Udt lower & 0.065799339 & 0.053919068 & 0.115561553 & 0.10126839 & 0.057526939 & 0.100361202 & 0.060691105 & 0.046394969 & 0.075129951 & 0.075087394 & 0.067512996 \\ \hline
+        Udt higher & 0.065827278 & 0.054136376 & 0.116142969 & 0.102341921 & 0.057997121 & 0.101578845 & 0.061200265 & 0.046814912 & 0.075949728 & 0.075761945 & 0.068306402 \\ \hline
+    \end{tabular}
+    \caption{The higher and lower 95\% confidence intervals for each attack subtype by country (excel converted into LaTeX using resource [8])}
+\end{figure}
+\end{landscape}
+
 \subsection{Analysis}
 
 We now answer the research questions posed in the "purpose" section of this report.\\ 
 
-Q1a-c and Q2a-c: The answers to study questions Q1-a - Q1-c are provided in table
-2 above, while the answers to study questions Q2-a - Q2-c are provided in the first table. Of particular interest are the following facts (note that "have" here refers to 
-a country falling victim to an attack with a certain motive or subtype):
+Q1a-c and Q2a-c: The answers to study questions Q1-a - Q1-c and Q2-a - Q2-c are provided in the tables showing predictive motive and subtype probabilities for Russia, the United States, and Ukraine.
+Of particular interest are the following facts (note that "have" here refers to a country falling victim to an attack with a certain motive or subtype):
 
 \begin{itemize}
-\item Of all possible motives, the model predicts Russia being most likely to have a protest-related attack with 52.9\% probability.
-\item Of all possible motives, the model predicts the United States being most likely to have a financially-motivated attack with 72\% probability.
-\item Of all possible motives, the model predicts Ukraine being most likely to have a protest-related attack with 36.4\% probability.
-\item Of all possible subtypes, the model predicts the Russia being most likely to have an exploitation of application server attack with 41.6\% probability.
-\item Of all possible motives, the model predicts the United States being most likely to have a exploitation of application server attack with 49.1\% probability.
-\item Of all possible motives, the model predicts Ukraine being most likely to have a data attack with 35.7\% probability.
+\item Of all possible motives, the model predicts Russia being most likely to have a protest-related attack with the probability being 54.9\%.
+\item Of all possible motives, the model predicts the United States being most likely to have a financially-motivated attack with the probability being 73.7\%.
+\item Of all possible motives, the model predicts Ukraine being most likely to have sabotage and protest motivated attacks. These motives have respective probabilities of 
+35.9\% and 35.5\%.
+\item Of all possible subtypes, the model predicts the Russia being most likely to have an exploitation of application server attack with the probability being 44.2\%.
+\item Of all possible motives, the model predicts the United States being most likely to have a exploitation of application server attack with the probability being 49.4\%.
+\item Of all possible motives, the model predicts Ukraine being most likely to have a data attack with the probability being 45.4\%.
 \end{itemize}
 
 Q1: Are certain countries more likely to experience certain types of cyber attacks?\\
@@ -363,9 +418,10 @@ prevalent in the United States and Russia than in other countries.\\
 
 Q2: Are certain countries more likely to fall victim to cyberattacks with certain motives?\\
 
-The results indicate that some motives account for a greater proportion of attacks in some countries and not others. For example, the posterior 
-distribution shows the greatest number of attacks being attributed to financial motives for all of the countries included in the study with the exceptions of Russia and Ukraine,
-where protest-related motives account for a greater proportion of attacks than in any other of the countries.
+The results indicate that some motives account for a greater proportion of attacks in some countries and not others. For example, the figure of posterior proportions attributed
+to each motive by country reveals that the greatest number of attacks is attributed to financial motives for all of the countries included in the study with the exception of 
+Russia and Ukraine. Instead, protest-related motives account for a greater proportion of attacks on Russia than for any other country, and sabotage-related motives account for a 
+greater proportion of attacks on Ukraine than for any other country.
 
 \section{Limitations}
 There are two fundamental parts to the Bayesian analysis provided in this study: the Bayesian statistical method developed and the data that
@@ -421,5 +477,6 @@ the data.
 
 [7] Tu, S. The Dirichlet-Multinomial and Dirichlet-Categorical Models for Bayesian Inference. \url{https://stephentu.github.io/writeups/dirichlet-conjugate-prior.pdf}.
 
+[8] Converting excel files into LaTeX tables \url{tableconvert.com/excel-to-latex}
 }
 \end{document}
