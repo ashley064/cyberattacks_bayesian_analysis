@@ -104,17 +104,22 @@
 
 \begin{abstract}
 
-<Our abstract will go here, summarising our overall research project and findings.>
+This study uses data from the University of Maryland's Cyberevent Database [1] and a hierarchical bayesian modeling approach to generate posterior distributions
+for 11 country labels. Next, the posterior distributions for Russia, the United States, and Ukraine are utilized to create two types of predictive distributions for
+each of these countries: one for attack motives and another for attack subtypes. Results indicate that Russia and Ukraine are most likely to fall victim to protest-motivated 
+attacks (52.9\% and 36.4\% probability, respectfully), while the United States and Ukraine are most likely to fall victim to financially-motivated attacks (72\% probability).
+Results also that Russia and the United States are most likely to fall victim to exploitation of application server attacks (41.6\% and 49.1\% probability, respectfully), while 
+Ukraine is most likely to fall victim to data attacks (35.7\% probability).
 
 \end{abstract}
 
 \section{Purpose}
 
-The purpose of this project is <insert purpose>. Bayesian models will
-be developed using data provided by the University of Maryland School of Public Policy's Cyber Events Database, and the uncertainty
-of the resulting estimates will be quantified.\\
-
-To this end, the following questions and subquestions have been formed to guide the direction of the analyses presented in this study.\\
+The purpose of this project is to use data from the University of Maryland's Cyberevent Database [1] to develop a hierarchical model and posterior distribution 
+for each country included in the study and two predictive models for the United States, Russia, and Ukraine: one that can
+be used to predict the probability of the country falling victim to cyberattacks of different motives and another model that can be used to 
+predict the probability of the country falling victim to different subtypes of attacks. To this end, the following questions and subquestions have 
+been formed to guide the direction of the analyses presented in this study.\\
 
 Q1: Are certain countries more likely to experience certain types of cyber attacks? 
 \begin{itemize}
@@ -135,9 +140,47 @@ label most likely to be associated with?
 
 \section{The Dataset}
 
+This study utilizes the Cyberevents Database owned by the Center for Governance of Technology and Systems at the University of Maryland's School of 
+Public Policy [1,2]. We use a version of the database that was downloaded on November 17, 2026. The oldest datapoint present in this data is dated January 1, 2014, 
+while the most recent datapoint present at the time of download was dated October 5, 2026. The information in the database being used was collected by using a 
+Python 3.8 script “...to scrape data from known open internet and dark web sources...” [2]. \\
+
+The variables of primary interest include:\\
+country: The country that was targeted. The following countries were chosen because they had the greatest volume of data: United States of America, United Kingdom
+of Great Britain and Northern Ireland, Undetermined, Russian Federation, Italy, Ukraine, Canada, India, France, Australia, and Germany.\\
+
+motive: The intention(s) behind the attack\\
+
+event\_subtype: The IT infrastructure that was affected\\
+
+organization: The specific organization within the country that was impacted by the cyberattack. Though this variable is not specifically studied, it was retained
+to provide context for the cyberevents.\\
+
+In addition, data cleaning was performed before the study was conducted. This proceedure involved 1) removing any rows (recorded cyberattacks) associated with countries
+not in the list provided above and 2) removing any columns that were not associated with one of the country, motive, event\_subtype, or organization variables.
+
 \section{Literature Review}
 
 \section{Frequentist Findings}
+
+\subsection{Investigating Prior Proportions of Cyber Attacks by Motive and Subtype}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{frequentist_motive_thetas}
+  \caption{Prior proportions of cyberattacks by motive for each country}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{frequentist_subtype_thetas}
+  \caption{Prior proportions of cyberattacks by subtype for each country}
+\end{figure}
+
+The results from the figure of prior proportions of cyberattacks by motive for each country reveals that the financial motives account for the greatest number of 
+cyberattacks in each country studied with the exception of Russia and the Ukraine, where protest-related motives account for the greatest number of cyberattacks and
+sabotage-related motives play a larger role than in most of the other countries studied. In addition, the visualized prior proportions of cyberattacks by subtype for each country demonstrates that
+exploitation of application server subtype accounts for the greatest number of cyberattacks in each country considered in the study with the exception of Italy, Ukraine, and Germany,
+where data attacks account for the greatest number of cyberattacks.
 
 \section{Proposed Bayesian Method}
 
@@ -240,7 +283,7 @@ States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as
 We now answer the research questions posed in the "purpose" section of this report.\\ 
 
 Q1a-c and Q2a-c: The answers to study questions Q1-a - Q1-c are provided in table
-2 above, while the answers to study questions Q2-a - Q2-c are provided in table 1. Of particular interest are the following facts (note that "have" here refers to 
+2 above, while the answers to study questions Q2-a - Q2-c are provided in the first table. Of particular interest are the following facts (note that "have" here refers to 
 a country falling victim to an attack with a certain motive or subtype):
 
 \begin{itemize}
@@ -255,7 +298,8 @@ a country falling victim to an attack with a certain motive or subtype):
 Q1: Are certain countries more likely to experience certain types of cyber attacks?\\
 
 We can use the posterior distribution to answer this question, therefore incorporating the information learned by the model after seeing the data. 
-Figure 2 reveals that a similar pattern regarding attack subtype proportion is followed by the countries studied. In particular, data attack and exploitation of 
+The figure of posterior proportions attributed to each subtype by country reveals that a similar pattern regarding attack subtype proportion is followed by the 
+countries studied. In particular, data attack and exploitation of 
 application server generally accounted for the greatest proportion of observations. However, some subtypes were more prevalent in some countries than others. One 
 example is "exploitation of sensors", which generally comprise a minimal portion of the attacks. However, it was found that this factor seems to be slightly more 
 prevalent in the United States and Russia than in other countries.\\
@@ -281,9 +325,9 @@ same country.\\
 
 Assumption 3: The motives and subtypes of attacks within different countries are independent. In other words, the number of attacks with a given subtype in
 one country does not impact the number of attacks with the same subtype in the other countries. Analogously, the number of attacks with a given motive in
-one country does not impact the number of attacks with the same motive in the other countries.
+one country does not impact the number of attacks with the same motive in the other countries.\\
 
-It is also worth noting that the Cyberevents Database dataset, as it is originally formatted, allows for a single cyberattack to be associated with multiple motives
+It is also worth noting that the Cyberevents Database [1], as it is originally formatted, allows for a single cyberattack to be associated with multiple motives
 and multiple subtypes. Our method involves counting the number of occurances of each different subtype and attack motive. This means that the total number of subtype
 occurances and attack motive occurances are not guarenteed to add to the number of cyberattacks considered. The sampling model for the number of attacks of each motive
 for a given country $j$ is $\mathbf{Y_j} \sim $ multinomial($n_j, \boldsymbol\theta$), where $n_j = \sum^{m}_{i=1} o_i$, where there are $m$ different motives and $o_i$
@@ -292,18 +336,22 @@ the sampling distribution for for the number of attacks with each subtype. Such 
 for a given country will not be able to provide predictions for the case in which a country may be affectd by a cyberattack with a combination of motives or attack subtypes.
 
 \subsection{Data}
-This study only uses data collected as part of the University of Maryland Cyberevents Database. Because this data is obtained using a Python
-script to scrape the web, it is possible that there are gaps in the knowledge obtained from the script. Future work could involve performing a similar 
-study but including cyberevents information from multiple databases. In addition, the frequentist findings above revealed that the United States is 
-overrepresented in the data used for this study, with the country having 8,367 recorded cyberattacks and the next closest number of cyberattacks being
-889 for the United Kingdom of Great Britain and Northern Ireland. This means that results obtained for the United States will have a higher level of 
-accuracy compared to the results obtained for any of the other 10 country labels considered.
+Because the data from the Maryland Cyberevents Database was obtained using a Python script to scrape the web [2], it is possible that there are gaps in the data gathered by the
+script. Future work could involve performing a similar study but including cyberevents information from multiple databases. In addition, the United States was still overrepresented
+in the cleaned data, with the country having 8,349 recorded cyberattacks and the next closest number of cyberattacks being 886 for the United Kingdom of Great Britain and Northern Ireland. 
+This means that results obtained for the United States will have a higher level of accuracy compared to the results obtained for any of the other 10 country labels considered.
 
-In addition, the owners of the database note that there was a GDELT network outage from June 14-July 1, 2025. Because of this, they estimate
-the dataabse having 40-60 fewer June records than expected from this year. This means that the month of June in 2025 is likely to be underrepresented in
+Finally, the owners of the database note that there was a GDELT network outage from June 14-July 1, 2025 [2]. Because of this, they estimate
+the database having 40-60 fewer June records than expected from this year. This means that the month of June in 2025 is likely to be underrepresented in
 the data.
 
 \section{References}
-<insert references here>
+{
+
+%References should go here. The reference style used should be consistent.
+\small
+[1] Harry, C., \& Gallagher, N. (2018). Classifying Cyber Events. Journal of Information Warfare, 17(3), 17-31.
+[2] \href{https://gotech.umd.edu/cyber-events-database}{Cyber Events Database - Data Collection Methodology and Recent Updates}
+}
 
 \end{document}
