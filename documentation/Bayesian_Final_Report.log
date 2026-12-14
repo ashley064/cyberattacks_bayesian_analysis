@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.29)  13 DEC 2026 23:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.29)  14 DEC 2026 10:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -618,193 +618,141 @@ Underfull \hbox (badness 10000) in paragraph at lines 143--147
 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 148--151
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 152--153
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 154--155
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 156--158
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 164--171
-
- []
-
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 172--175
+Underfull \hbox (badness 10000) in paragraph at lines 179--183
 
  []
 
-<./figures/frequentist_motive_thetas.png, id=77, 958.58125pt x 464.73625pt>
+<./figures/frequentist_motive_thetas.png, id=97, 958.58125pt x 464.73625pt>
 File: ./figures/frequentist_motive_thetas.png Graphic file (type png)
 <use ./figures/frequentist_motive_thetas.png>
 Package pdftex.def Info: ./figures/frequentist_motive_thetas.png  used on input
- line 183.
+ line 189.
 (pdftex.def)             Requested size: 479.28946pt x 232.36755pt.
 
-Overfull \hbox (81.80447pt too wide) in paragraph at lines 183--184
+Overfull \hbox (81.80447pt too wide) in paragraph at lines 189--190
  [][] 
  []
 
-<./figures/frequentist_subtype_thetas.png, id=79, 948.54375pt x 471.7625pt>
+<./figures/frequentist_subtype_thetas.png, id=99, 948.54375pt x 471.7625pt>
 File: ./figures/frequentist_subtype_thetas.png Graphic file (type png)
 <use ./figures/frequentist_subtype_thetas.png>
 Package pdftex.def Info: ./figures/frequentist_subtype_thetas.png  used on inpu
-t line 189.
+t line 195.
 (pdftex.def)             Requested size: 474.2707pt x 235.88066pt.
 
-Overfull \hbox (76.78572pt too wide) in paragraph at lines 189--190
+Overfull \hbox (76.78572pt too wide) in paragraph at lines 195--196
  [][] 
  []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [3 <./figures/frequentist_motive_thetas.png>]
-<./figures/posterior_expected_motive_thetas.png, id=86, 1367.1075pt x 752.8125p
-t>
+ [3 <./figures/frequentist_motive_thetas.png>] [4 <./figures/frequentist_subtyp
+e_thetas.png>]
+<./figures/posterior_expected_motive_thetas.png, id=113, 1367.1075pt x 752.8125
+pt>
 File: ./figures/posterior_expected_motive_thetas.png Graphic file (type png)
 <use ./figures/posterior_expected_motive_thetas.png>
 Package pdftex.def Info: ./figures/posterior_expected_motive_thetas.png  used o
-n input line 212.
+n input line 255.
 (pdftex.def)             Requested size: 341.77603pt x 188.20265pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [4 <./figures/frequentist_subtype_thetas.png>]
-<./figures/posterior_expected_subtype_thetas.png, id=94, 1417.295pt x 763.85374
-pt>
+ [5]
+<./figures/posterior_expected_subtype_thetas.png, id=126, 1417.295pt x 763.8537
+4pt>
 File: ./figures/posterior_expected_subtype_thetas.png Graphic file (type png)
 <use ./figures/posterior_expected_subtype_thetas.png>
 Package pdftex.def Info: ./figures/posterior_expected_subtype_thetas.png  used 
-on input line 218.
+on input line 261.
 (pdftex.def)             Requested size: 354.32288pt x 190.96297pt.
-<./figures/posterior_motive_thetas_variance.png, id=95, 1415.2875pt x 760.8425p
-t>
+<./figures/posterior_motive_thetas_variance.png, id=127, 1415.2875pt x 760.8425
+pt>
 File: ./figures/posterior_motive_thetas_variance.png Graphic file (type png)
 <use ./figures/posterior_motive_thetas_variance.png>
 Package pdftex.def Info: ./figures/posterior_motive_thetas_variance.png  used o
-n input line 224.
+n input line 267.
 (pdftex.def)             Requested size: 353.82101pt x 190.21016pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [5 <./figures/posterior_expected_motive_thetas.png> <./figures/posterior_expec
+ [6 <./figures/posterior_expected_motive_thetas.png> <./figures/posterior_expec
 ted_subtype_thetas.png>]
-<./figures/posterior_subtype_thetas_variance.png, id=105, 1416.29124pt x 756.82
+<./figures/posterior_subtype_thetas_variance.png, id=136, 1416.29124pt x 756.82
 75pt>
 File: ./figures/posterior_subtype_thetas_variance.png Graphic file (type png)
 <use ./figures/posterior_subtype_thetas_variance.png>
 Package pdftex.def Info: ./figures/posterior_subtype_thetas_variance.png  used 
-on input line 230.
+on input line 273.
 (pdftex.def)             Requested size: 354.07195pt x 189.2064pt.
 
 Underfull \vbox (badness 1371) has occurred while \output is active []
 
- [6 <./figures/posterior_motive_thetas_variance.png> <./figures/posterior_subty
+ [7 <./figures/posterior_motive_thetas_variance.png> <./figures/posterior_subty
 pe_thetas_variance.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 297--298
+Underfull \hbox (badness 10000) in paragraph at lines 340--341
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 304--305
+Underfull \hbox (badness 10000) in paragraph at lines 355--356
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 305--306
+Underfull \hbox (badness 10000) in paragraph at lines 357--363
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 306--307
+Underfull \hbox (badness 10000) in paragraph at lines 364--365
+
+ []
+
+[8]
+Underfull \hbox (badness 10000) in paragraph at lines 375--376
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 307--308
+Underfull \hbox (badness 10000) in paragraph at lines 377--379
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 308--309
+Underfull \hbox (badness 10000) in paragraph at lines 380--382
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 309--310
+Underfull \hbox (badness 10000) in paragraph at lines 383--386
 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 312--313
-
+[9]
+Underfull \hbox (badness 10000) in paragraph at lines 420--421
+\T1/cmtt/m/n/9 proquest . com / dissertations-[]theses / analyzing-[]global-[]c
+yber-[]attack-[]correlates-[]through /
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 314--320
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 321--322
-
- []
-
-[7]
-Underfull \hbox (badness 10000) in paragraph at lines 332--333
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 334--336
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 337--339
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 340--343
-
- []
-
-
-Underfull \vbox (badness 4048) has occurred while \output is active []
-
- [8]
-[9] (./Bayesian_Final_Report.aux)
+[10] (./Bayesian_Final_Report.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
  ***********
 Package rerunfilecheck Info: File `Bayesian_Final_Report.out' has not changed.
-(rerunfilecheck)             Checksum: 5DED13B8FDEBA75F46CE209A114E20D3;2324.
+(rerunfilecheck)             Checksum: A843A8F0CD8151BD99D7C0DDDEB821E4;3435.
  ) 
 Here is how much of TeX's memory you used:
- 13723 strings out of 474116
- 215880 string characters out of 5743682
+ 13746 strings out of 474116
+ 216139 string characters out of 5743682
  1946187 words of memory out of 5000000
- 35668 multiletter control sequences out of 15000+600000
- 598174 words of font info for 190 fonts, out of 8000000 for 9000
+ 35673 multiletter control sequences out of 15000+600000
+ 598694 words of font info for 198 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,8n,79p,1018b,546s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,8n,79p,1018b,547s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><
 /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></
@@ -819,10 +767,10 @@ exlive/2024/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb></usr/local/tex
 live/2024/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/local/texlive/20
 24/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2024/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on Bayesian_Final_Report.pdf (9 pages, 1157976 bytes).
+Output written on Bayesian_Final_Report.pdf (10 pages, 1167212 bytes).
 PDF statistics:
- 213 PDF objects out of 1000 (max. 8388607)
- 160 compressed objects within 2 object streams
- 33 named destinations out of 1000 (max. 500000)
- 43159 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 251 PDF objects out of 1000 (max. 8388607)
+ 197 compressed objects within 2 object streams
+ 39 named destinations out of 1000 (max. 500000)
+ 43199 words of extra memory for PDF output out of 51595 (max. 10000000)
 

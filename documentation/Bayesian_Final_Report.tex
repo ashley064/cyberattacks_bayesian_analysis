@@ -145,16 +145,15 @@ Public Policy [1,2]. We use a version of the database that was downloaded on Nov
 while the most recent datapoint present at the time of download was dated October 5, 2026. The information in the database being used was collected by using a 
 Python 3.8 script “...to scrape data from known open internet and dark web sources...” [2]. \\
 
-The variables of primary interest include:\\
-country: The country that was targeted. The following countries were chosen because they had the greatest volume of data: United States of America, United Kingdom
-of Great Britain and Northern Ireland, Undetermined, Russian Federation, Italy, Ukraine, Canada, India, France, Australia, and Germany.\\
-
-motive: The intention(s) behind the attack\\
-
-event\_subtype: The IT infrastructure that was affected\\
-
-organization: The specific organization within the country that was impacted by the cyberattack. Though this variable is not specifically studied, it was retained
-to provide context for the cyberevents.\\
+The variables of primary interest include:
+\begin{itemize}
+\item country: The country that was targeted. The following countries were chosen because they had the greatest volume of data: United States of America, United Kingdom
+of Great Britain and Northern Ireland, Undetermined, Russian Federation, Italy, Ukraine, Canada, India, France, Australia, and Germany.
+\item motive: The intention(s) behind the attack
+\item event\_subtype: The IT infrastructure that was affected
+\item organization: The specific organization within the country that was impacted by the cyberattack. Though this variable is not specifically studied, it was retained
+to provide context for the cyberevents.
+\end{itemize}
 
 In addition, data cleaning was performed before the study was conducted. This proceedure involved 1) removing any rows (recorded cyberattacks) associated with countries
 not in the list provided above and 2) removing any columns that were not associated with one of the country, motive, event\_subtype, or organization variables.
@@ -167,11 +166,12 @@ correlation between the type of actor and the type of cyber incident as well as 
 produced another study entitled "Cyber Attack Motivations: Connecting Actors with Event Types" (May 2025), in which a statistically significant correlation was found between 
 the type of actor and the type of motive as well as between the event type and the motive [4]. On the other hand, authors Lennart Huygen and Erik Beulen adopted a financial lense in 
 their analysis of the data in their work "Cyber Shocks: The Financial Impact of Cyber Events" [5]. This study used a version of the database obtained on April 4, 2024 and 
-concluded that the data supported the following three hypotheses [5]:\\
-
-1) “The announcement of a cyber event [or exploitative cyber event] negatively influences the short-term share valuation of the affected entity.”\\
-2) “The announcement of a cyber event [or exploitative cyber event] negatively influences the long-term share valuation of the affected entity.” \\
-3) “The announcement of a mixed cyber event negatively influences the long-term share valuation of the affected entity.” \\
+concluded that the data supported the following three hypotheses [5]:
+\begin{itemize}
+\item “The announcement of a cyber event [or exploitative cyber event] negatively influences the short-term share valuation of the affected entity.”
+\item “The announcement of a cyber event [or exploitative cyber event] negatively influences the long-term share valuation of the affected entity.” 
+\item “The announcement of a mixed cyber event negatively influences the long-term share valuation of the affected entity.” 
+\end{itemize}
 
 Note that none of the three aforementioned studies utilized bayesian methods in their approach to answering their respective research questions.
 
@@ -203,6 +203,43 @@ exploitation of application server subtype accounts for the greatest number of c
 where data attacks account for the greatest number of cyberattacks.
 
 \section{Proposed Bayesian Method}
+
+\subsection{Bayesian Hierarchical Model}
+<Description of Emily's hierarchical model (Emily)>
+
+\subsection{Bayesian Models Used}
+<Mention priors, the sampling model, and the predictive distribution and parameters (Samaira)>
+
+\subsection{Monte Carlo (MC) Approximation}
+
+Because the dirichlet distribution is conjugate for the multinomial sampling model [7], the posterior distribution for the model is a well-defined dirichlet distribution. This
+means that the MC method can be used to sample from the posterior motive and subtype proportion posteriors for each country. The following method was used:
+\begin{itemize}
+\item The necessary posterior parameters were obtained (see the "Bayesian Models" section above). For a given country, this is an array $\alpha$ containing the number of attacks in the country with each motive or event subtype.
+\item For each country, 1,000 samples were drawn from that country’s motive proportion posterior.
+\item For each country, 1,000 samples were drawn from that country’s event subtype proportion posterior.
+\item For each country, the mean of the 1,000 motive theta samples for each motive type was calculated.
+\item For each country, the mean of the 1,000 attack subtype theta samples for each attack subtype was calculated. 
+\item The posterior expected motive and event subtype proportions were plotted for each country. The generated plots are provided in the "Data Analysis and Results Interpretation" section of this report.
+\item The variance of the Monte Carlo theta samples for each motive type and attack subtype were plotted for each country. The generated plots are provided in the "Figures" subsection of this report.
+\end{itemize}
+
+\subsection{Building a Predictive Model}
+
+The predictive model for the number of attacks of each motive expected to impact a given country is\\
+$\mathbf{Y_j} | \hat{\boldsymbol\theta_j} \sim $ multinomial($n_j, \hat{\boldsymbol\theta_j}$). Note that 
+\begin{itemize}
+\item $\mathbf{Y_j}$ is a vector containing the predicted number of attacks of each motive that country j is predicted to fall victim to.
+\item $\hat{\boldsymbol\theta_j}$ is sampled from the posterior motive distribution for country j (which was approximated using the MC method described above).
+\item $n_j = \sum^{m}_{i=1} o_i$, where there are $m$ different motives and $o_i$ is the number of attacks in the database that have motive $i$ listed a motives 
+in the motive column.
+\end{itemize}
+
+The logic for the predictive model for the number of attacks of each subtype expected to impact a given country is analogous to that provided above for motives. In this case,
+$\hat{\boldsymbol\theta_j}$ must be sampled from the posterior subtype distribution for the country of interest. In this study, predictive distributions were only obtained for 
+Russia, the United States, and Ukraine. Note that each $\mathbf{Y_j}$ obtained from the predictive distribution was then normalized by dividing the vector by the sum of the 
+total number of occurances of each motive or subtype to obtain predictive probabilities for each motive or subtype. Results obtained from running the predictive distribution 
+are provided in the tables located in the "Data Analysis and Results Interpretation" section of this report.  
 
 \section{Data Analysis and Results Interpretation}
 
@@ -307,12 +344,12 @@ Q1a-c and Q2a-c: The answers to study questions Q1-a - Q1-c are provided in tabl
 a country falling victim to an attack with a certain motive or subtype):
 
 \begin{itemize}
-\item Of all possible motives, the model predicts Russia being most likely to have a protest-related attack with 52.9\% probability.\\
-\item Of all possible motives, the model predicts the United States being most likely to have a financially-motivated attack with 72\% probability.\\
-\item Of all possible motives, the model predicts Ukraine being most likely to have a protest-related attack with 36.4\% probability.\\
-\item Of all possible subtypes, the model predicts the Russia being most likely to have an exploitation of application server attack with 41.6\% probability.\\
-\item Of all possible motives, the model predicts the United States being most likely to have a exploitation of application server attack with 49.1\% probability.\\
-\item Of all possible motives, the model predicts Ukraine being most likely to have a data attack with 35.7\% probability.\\
+\item Of all possible motives, the model predicts Russia being most likely to have a protest-related attack with 52.9\% probability.
+\item Of all possible motives, the model predicts the United States being most likely to have a financially-motivated attack with 72\% probability.
+\item Of all possible motives, the model predicts Ukraine being most likely to have a protest-related attack with 36.4\% probability.
+\item Of all possible subtypes, the model predicts the Russia being most likely to have an exploitation of application server attack with 41.6\% probability.
+\item Of all possible motives, the model predicts the United States being most likely to have a exploitation of application server attack with 49.1\% probability.
+\item Of all possible motives, the model predicts Ukraine being most likely to have a data attack with 35.7\% probability.
 \end{itemize}
 
 Q1: Are certain countries more likely to experience certain types of cyber attacks?\\
@@ -367,9 +404,9 @@ the data.
 
 \section{References}
 {
-
 %References should go here. The reference style used should be consistent.
 \small
+
 [1] Harry, C., \& Gallagher, N. (2018). Classifying Cyber Events. Journal of Information Warfare, 17(3), 17-31.
 
 [2] \href{https://gotech.umd.edu/cyber-events-database}{Cyber Events Database - Data Collection Methodology and Recent Updates}
@@ -378,8 +415,11 @@ the data.
 
 [4] Pseftelis, T., \& Chondrokoukis, G. (2025). Cyber Attack Motivations: Connecting Actors with Event Types. Preprints. \url{https://doi.org/10.20944/preprints202505.1003.v1}.
 
-[5] Huygen, L., Beulen, E. (2025). Cyber Shocks: The Financial Impact of Cyber Events. \url{https://doi.org/10.1016/j.ssaho.2025.101770}.}
+[5] Huygen, L., Beulen, E. (2025). Cyber Shocks: The Financial Impact of Cyber Events. \url{https://doi.org/10.1016/j.ssaho.2025.101770}.
 
-[6] Aiello, B. B. (2018). Analyzing Global Cyber Attack Correlates Through an Open Database. \url{https://www.proquest.com/dissertations-theses/analyzing-global-cyber-attack-correlates-through/docview/2838438776/se-2} 
+[6] Aiello, B. B. (2018). Analyzing Global Cyber Attack Correlates Through an Open Database. \url{https://www.proquest.com/dissertations-theses/analyzing-global-cyber-attack-correlates-through/docview/2838438776/se-2}.
 
+[7] Tu, S. The Dirichlet-Multinomial and Dirichlet-Categorical Models for Bayesian Inference. \url{https://stephentu.github.io/writeups/dirichlet-conjugate-prior.pdf}.
+
+}
 \end{document}
