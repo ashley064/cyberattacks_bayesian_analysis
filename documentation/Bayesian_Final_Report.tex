@@ -495,6 +495,41 @@ to each motive by country reveals that the greatest number of attacks is attribu
 Russia and Ukraine. Instead, protest-related motives account for a greater proportion of attacks on Russia than for any other country, and sabotage-related motives account for a 
 greater proportion of attacks on Ukraine than for any other country.
 
+Q3: There is a country labeled "undefined". Given the data, which one of the 10 other known countries is this "undefined"
+label most likely to be associated with?
+
+The posterior distribution of motives for the undetermined country appears to align most with the posterior
+distribution of Germany. Some of the overlap in the two distributions can be due to the high posterior variance
+for Germany. However, the relative proportions of the different motives within Germany match with that
+of the underdetermined country.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.1]{boxplots/motive_undetermined}
+  \caption{Posterior motive distribution of undetermined country}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.1]{boxplots/motive_germany}
+  \caption{Posterior motive distribution of Germany}
+\end{figure}
+
+On the otherhand, the posterior distribution of attack subtypes resembles Russia's posterior distribution. 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.1]{boxplots/subtype_undetermined}
+  \caption{Posterior attack subtype distribution of undetermined country}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.1]{boxplots/subtype_russia}
+  \caption{Posterior attack subtype distribution of Russia}
+\end{figure}
+
+These results suggest that the undetermined country might be either Russia or Germany, however
+it cannot be concluded without further analysis.
+
 \section{Limitations}
 There are two fundamental parts to the Bayesian analysis provided in this study: the Bayesian statistical method developed and the data that
 the Bayesian model is applied to. These two areas are also the source of possible limitations.

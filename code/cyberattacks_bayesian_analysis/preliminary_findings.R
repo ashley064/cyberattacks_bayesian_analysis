@@ -62,6 +62,7 @@ while (i <= num_countries) {
   
   #Get 1000 posterior motive samples from this country
   motive_posterior_samples <- rdirichlet(1000, motive_posterior_parameters[,i])
+  subtype_posterior_samples <- rdirichlet(1000, event_subtype_posterior_parameters[,i])
   
   # make bloxplots for this country
   motive_post_samples_dataframe <- data.frame(motive_posterior_samples)
