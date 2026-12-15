@@ -186,28 +186,13 @@ trends, and the attacks were most frequently against the private sector. [6]:\\
 
 \subsection{Bayesian Mothods Previously Used on Cyberattack Research}
 Bayesian methods have been used to forecast breach frequency and severity, predict whether an incident will occur, and assess how an
-ongoing attack may progress.
-
-Wu modeled the frequency and severity of publicly reported U.S. data breaches using records from the Privacy Rights Clearinghouse. 
-The frequency analysis used 79,330 reports, while the severity analysis used 72,973 reports with a recorded number of affected individuals. 
-The author used Bayesian negative binomial regression for monthly breach counts and hierarchical Bayesian Student-$t$ regression for breach size[7].\\
-
-The ability to predict cyber incidents before they occur will help mitigate malicious activities and their impact. Since there is no direct 
-observable before the cyber incident actually happens, the predictive analysis need to be based on non-conventional signals that may or may 
-not be directly related to the potential victim entity. Okutan etc. predicted whether there would be an attack on the day after the time 
-stamp of the signals. The training is done for three attack types separately: Defacement, Denial of Service (DoS), and Malicious Email/URL (MEU). 
-And to provide a comparison, they also trained an additional classiﬁer by considering all of the three attack types. 
-That is, any attack of these types will create a positive instance in the ground truth data. As a summary, they observed that the overall 
-performance of the prediction model is still encouraging when the positive and negative classes follow a uniform distribution. 
-The proposed Bayesian classiﬁer generates very encouraging results to predict cyber ttacks based on the extracted non-conventional attack signals[8]. \\
-
-Xie etc. presented their work on justifying uncertainty modeling for cyber security, and initial evidence indicating that it is a useful approach.  
-They used an attack graph to construct a Bayesian network that infers enterprise network states from imperfect intrusion detection alerts. 
-In a constructed scenario, their sensitivity analysis showed that the model’s inferences were relatively robust to the individual parameter changes tested[9]. \\
-
-Pivarníková ect. focused on the projection of attacks, and defined four stages of attacks. Their aim was the prediction of the final stages,
-provided that the first two stages of the attack are known. For this purpose, they chose Bayesian networks. Simultaneously, they added a 
-condition to the model under which the attacker does not return within the individual stages because BS cannot handle this situation[10]. \\
+ongoing attack may progress. Wu modeled the frequency and severity of publicly reported U.S. data breaches using records from the Privacy Rights Clearinghouse and 
+used Bayesian negative binomial regression for monthly breach counts and hierarchical Bayesian Student-$t$ regression for breach size[7].
+Okutan et al. trained a Bayesian classifier to predict whether an attack would occur the next day. The proposed Bayesian classiﬁer 
+generated very encouraging results in predicting cyberattacks based on the extracted non-conventional attack signals[8]. 
+Xie et al. presented their work on using an attack graph to construct a Bayesian network that infers enterprise network states from imperfect intrusion detection alerts. 
+Their sensitivity analysis showed that the model’s inferences were relatively robust to the individual parameter changes tested in a constructed scenario[9]. 
+Pivarníková et al. focused on the projection of attacks and defined four stages of attacks. They chose Bayesian networks in order to predict the final stages given the first two stages[10]. 
 
 \section{Frequentist Findings}
 
