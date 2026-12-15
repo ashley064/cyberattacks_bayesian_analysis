@@ -285,6 +285,31 @@ $s$, the shared prior receives more weight in country groups with
 fewer recorded events.
 
 \subsection{Bayesian Models Used}
+A flat, weak Dirichlet prior was used. This is conjugate to the Multinomial sampling distribution and
+results in a Dirichlet posterior model. The predictive distribution was thus Multinomial.
+
+The parameters of the sampling distribution for a particular country involved the proportion of each motive or attack subtype
+for that country. 
+
+%\begin{landscape}
+%\begin{figure}[H]
+%    \centering
+%    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+%    \hline
+%        ~ & USA & UK & Undetermined & Russia & Italy & Ukraine & Canada & India & France & AUS & Germany \\ \hline
+%        P & 234	& 43	& 21	& 277	& 105 & 167	& 26	& 48	& 21	& 4	& 26 \\ \hline
+%        S & 60	& 10	& 14	& 53 &	2	& 140 &	0	& 15 & 9 & 3 & 4 \\ \hline
+%        PE & 160	& 35	& 95	& 33	& 12	& 84	& 12	& 17	& 7	& 9	& 30 \\ \hline
+%        IE & 42 &	3 &	7 &	2 &	2	& 0	& 0	 & 5	& 1	& 2	& 15 \\ \hline
+%        F & 6086 & 531	& 389	& 62	& 290	& 17	& 299	& 194	& 230	& 219	& 167 \\ \hline
+%        R & 8 &	0	& 2 &	0	& 0	& 0	& 1	& 1	& 1	& 1	& 0 \\ \hline
+%        PAk & 55	& 25	& 7	& 0	& 0	& 0	& 1	& 1 &	1	& 3	& 0 \\ \hlines
+%        Udt & 1701 & 239	& 140	& 83	& 66	& 51	& 99	& 127	& 88	& 98	& 54 \\ \hline
+%       
+%    \end{tabular}
+%    \caption{Prior}
+%\end{figure}
+
 <Mention priors, the sampling model, and the predictive distribution and parameters (Samaira)>
 
 \subsection{Monte Carlo (MC) Approximation}
