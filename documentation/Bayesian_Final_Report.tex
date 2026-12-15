@@ -29,6 +29,7 @@
   \usepackage{float}
 %PDF landscape: tex.stackexchange.com/questions/337/how-to-change-certain-pages-into-landscape-portrait-mode
   \usepackage{pdflscape}
+  \usepackage{subfig}
 
 % After being accepted, the authors should add "final" behind the track to compile a camera-ready version.
 % 1. Main Track
@@ -186,29 +187,23 @@ Pivarníková et al. focused on the projection of attacks and defined four stage
 \section{Frequentist Findings}
 
 \subsection{Investigating Dataset Proportions of Cyber Attacks by Motive and Subtype}
-\begin{figure}[H]
-  \centering
-  \includegraphics[scale=0.5]{frequentist_motive_thetas}
-  \caption{The proportion of cyberattacks classified as each motive by country}
-\end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[scale=0.5]{frequentist_subtype_thetas}
-  \caption{The proportion of cyberattacks classified as each subtype by country}
+  \includegraphics[scale=0.4]{usa_frequentist}
+  \caption{The proportion of cyberattacks classified as each motive and subtype for the United States. See remaining countries in appendix.}
 \end{figure}
+
 
 The results from the figure of prior proportions of cyberattacks by motive for each country reveals that the financial motives account for the greatest number of 
 cyberattacks in each country studied with the exception of Russia and the Ukraine, where protest-related motives account for the greatest number of cyberattacks and
 sabotage-related motives play a larger role than in most of the other countries studied. In addition, the visualized prior proportions of cyberattacks by subtype for each country demonstrates that
 exploitation of application server subtype accounts for the greatest number of cyberattacks in each country considered in the study with the exception of Italy, Ukraine, and Germany,
 where data attacks account for the greatest number of cyberattacks.
-
 \subsection{Proportion of Countries in Dataset}
-
 \begin{figure}[H]
   \centering
-  \includegraphics[scale=0.12]{kappa_country_share}
+  \includegraphics[scale=0.1]{kappa_country_share}
   \caption{Proportions of reported cyber attacks by motive and by subtype}
 \end{figure}
 
@@ -218,7 +213,7 @@ Simultaneously, every other country accounts for less than 10\% individually.
 
 \section{Proposed Bayesian Method}
 
-\subsection{Hierarchical Dirichlet--Multinomial Model}
+\subsection{Bayesian Models Used: Hierarchical Dirichlet--Multinomial Model}
 
 We model attack subtypes and motives separately using the same hierarchical structure. Let $j=1,\ldots,11$ index the country groups and let $k=1,\ldots,K$ index the categories. We use $K=10$ for
 attack subtypes and $K=8$ for motives. For country group $j$, let $\mathbf{y}_j=(y_{j1},\ldots,y_{jK})$ denote the observed category counts, with $n_j=\sum_{k=1}^{K}y_{jk}$. Let
@@ -255,30 +250,6 @@ The conditional posterior mean is a weighted average of the observed
 country-specific proportion and the shared prior mean. For a fixed
 $s$, the shared prior receives more weight in country groups with
 fewer recorded events.
-
-\subsection{Bayesian Models Used}
-A flat, weak Dirichlet prior was used. This is conjugate to the Multinomial sampling distribution and
-results in a Dirichlet posterior model. The predictive distribution was thus Multinomial.The parameters of the sampling distribution for a
-particular country involved the proportion of each motive or attack subtype for that country. 
-
-%\begin{landscape}
-%\begin{figure}[H]
-%    \centering
-%    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
-%    \hline
-%        ~ & USA & UK & Undetermined & Russia & Italy & Ukraine & Canada & India & France & AUS & Germany \\ \hline
-%        P & 234	& 43	& 21	& 277	& 105 & 167	& 26	& 48	& 21	& 4	& 26 \\ \hline
-%        S & 60	& 10	& 14	& 53 &	2	& 140 &	0	& 15 & 9 & 3 & 4 \\ \hline
-%        PE & 160	& 35	& 95	& 33	& 12	& 84	& 12	& 17	& 7	& 9	& 30 \\ \hline
-%        IE & 42 &	3 &	7 &	2 &	2	& 0	& 0	 & 5	& 1	& 2	& 15 \\ \hline
-%        F & 6086 & 531	& 389	& 62	& 290	& 17	& 299	& 194	& 230	& 219	& 167 \\ \hline
-%        R & 8 &	0	& 2 &	0	& 0	& 0	& 1	& 1	& 1	& 1	& 0 \\ \hline
-%        PAk & 55	& 25	& 7	& 0	& 0	& 0	& 1	& 1 &	1	& 3	& 0 \\ \hlines
-%        Udt & 1701 & 239	& 140	& 83	& 66	& 51	& 99	& 127	& 88	& 98	& 54 \\ \hline
-%       
-%    \end{tabular}
-%    \caption{Prior}
-%\end{figure}
 
 \subsection{Monte Carlo (MC) Approximation}
 
@@ -320,7 +291,7 @@ States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as
 %Having tables side-by-side: https://tex.stackexchange.com/questions/2832/how-can-i-have-two-tables-side-by-side
 \begin{figure}[H]
   \centering
-  \includegraphics[scale=0.4]{posteriors_summary_statistics.png}
+  \includegraphics[scale=0.35]{posteriors_summary_statistics.png}
   \caption{The top left and right show the posterior expected proportions ($\theta$) attributed to each motive and subtype, respectively, by country.
   The bottom left and right show the variance of Monte Carlo $\theta$ samples for each motive and subtype, respectively, by country}
 \end{figure}
@@ -475,6 +446,26 @@ the data.
   \includegraphics[scale=0.5]{intervals_motive.png}
   \includegraphics[scale=0.5]{intervals_subtype.png}
   \caption{The higher and lower 95\% confidence intervals for each attack motive (top) and subtype (bottom) by country (excel converted into LaTeX using resource [12])}
+\end{figure}
+
+\end{landscape}
+
+\begin{landscape}
+\subsection{Appendix}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.7]{frequentist_motive_thetas.png}
+  \caption{The average motives among the different countries.}
+\end{figure}
+
+\end{landscape}
+
+\begin{landscape}
+\subsection{Appendix}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.7]{frequentist_subtype_thetas.png}
+  \caption{The average attack subtype among the different countries.}
 \end{figure}
 
 \end{landscape}
