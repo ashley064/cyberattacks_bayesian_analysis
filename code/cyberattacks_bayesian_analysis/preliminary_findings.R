@@ -2,6 +2,11 @@
 #install.packages("MCMCpack")
 library(MCMCpack)
 
+#Set a random seed so that results can be reproduced
+set.seed(15)
+
+val <- rnorm(1,1,1)
+
 # Posterior for theta_j conditioned on y_i and alpha (which has its own dirichlet distribution)
 
 # country_count_mat : matrix where each row is motive/subtype and columns are country.
@@ -62,16 +67,11 @@ while (i <= num_countries) {
   
   #Get 1000 posterior motive samples from this country
   motive_posterior_samples <- rdirichlet(1000, motive_posterior_parameters[,i])
-  subtype_posterior_samples <- rdirichlet(1000, event_subtype_posterior_parameters[,i])
-  
+
   # make bloxplots for this country
   motive_post_samples_dataframe <- data.frame(motive_posterior_samples)
   motive_abbreviations <- c("P", "S", "PE", "IE", "F", "R", "PAk", "Udt")
   boxplot(motive_post_samples_dataframe, main=paste("Motive distribution", labels[i]), names = motive_abbreviations)
-  
-  subtype_post_samples_dataframe <- data.frame(subtype_posterior_samples)
-  attack_subtypes_abbreviations <- c("MM", "EDoS", "IDoS", "DA", "PA","EoS", "EoEH", "EoNI", "EoAS","EoDT", "Udt")
-  boxplot(subtype_post_samples_dataframe, main=paste("Subtype distribution", labels[i]), names = attack_subtypes_abbreviations)
   
   j <- 1
   while (j <= num_motives) {
@@ -82,6 +82,10 @@ while (i <= num_countries) {
   
   #Get 1000 posterior subtype samples from this country
   subtype_posterior_samples <- rdirichlet(1000, event_subtype_posterior_parameters[,i])
+  
+  subtype_post_samples_dataframe <- data.frame(subtype_posterior_samples)
+  attack_subtypes_abbreviations <- c("MM", "EDoS", "IDoS", "DA", "PA","EoS", "EoEH", "EoNI", "EoAS","EoDT", "Udt")
+  boxplot(subtype_post_samples_dataframe, main=paste("Subtype distribution", labels[i]), names = attack_subtypes_abbreviations)
   
   k <- 1
   while (k <= num_subtypes) {
