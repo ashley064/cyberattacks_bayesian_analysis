@@ -102,9 +102,7 @@
 
 \begin{document}
 
-
 \maketitle
-
 
 \begin{abstract}
 
@@ -341,6 +339,8 @@ Russia, the United States, and Ukraine. Note that each $\mathbf{Y_j}$ obtained f
 total number of occurances of each motive or subtype to obtain predictive probabilities for each motive or subtype. Results obtained from running the predictive distribution 
 are provided in the tables located in the "Data Analysis and Results Interpretation" section of this report.  
 
+\pagebreak
+
 \section{Data Analysis and Results Interpretation}
 
 The posterior distribution was approximated using the Monte Carlo method, and the predictive motive and subtype predictive distributions for Russia, the United
@@ -352,31 +352,12 @@ States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as
 %Dealing with floats in .tex: https://tex.stackexchange.com/questions/16207/image-from-includegraphics-showing-up-in-wrong-location
 \begin{figure}[H]
   \centering
-  \includegraphics[scale=0.1]{posterior_expected_motive_thetas.png}
-  \caption{The posterior expected proportion ($\theta$) attributed to each motive type by country}
+  \includegraphics[scale=0.4]{posteriors_summary_statistics.png}
+  \caption{The top left and right show the posterior expected proportions ($\theta$) attributed to each motive and subtype, respectively, by country.
+  The bottom left and right show the variance of Monte Carlo $\theta$ samples for each motive and subtype, respectively, by country}
 \end{figure}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[scale=0.1]{posterior_expected_subtype_thetas.png}
-  \caption{The posterior expected proportion ($\theta$) attributed to each attack subtype by country}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[scale=0.1]{posterior_motive_thetas_variance.png}
-  \caption{The variance of Monte Carlo $\theta$ samples for each motive by country}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[scale=0.1]{posterior_subtype_thetas_variance.png}
-  \caption{The variance of Monte Carlo $\theta$ samples for each attack subtype by country}
-\end{figure}
-
-\subsection{Tables}
-\begin{figure}[H]
-    \centering
     \begin{tabular}{|c|c|c|c|}
     \hline
         ~ & Russia & USA & Ukraine \\ \hline
@@ -389,11 +370,8 @@ States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as
         PAk & 0 & 0.006 & 0 \\ \hline
         Udt & 0.143 & 0.208 & 0.089 \\ \hline
     \end{tabular}
-    \caption{Predictive probability of a cyberattack having a particular motive by country (rounded to 3 d.p.) (excel translated to LaTeX using resource [12])} 
-\end{figure}
-
-\begin{figure}[H]
-    \centering
+    \quad
+    \quad
     \begin{tabular}{|c|c|c|c|}
     \hline
         ~ & Russia & USA & Ukraine \\ \hline
@@ -409,67 +387,15 @@ States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as
         EoDT & 0.009 & 0.003 & 0.011 \\ \hline
         Udt & 0.102 & 0.062 & 0.114 \\ \hline
     \end{tabular}
-    \caption{Predictive probability of a cyberattack being of a particular subtype by country (rounded to 3 d.p.) (excel translated to LaTeX using resource [8])}
-\end{figure}
-
-\begin{landscape}
-\begin{figure}[H]
-    \centering
-    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
-    \hline
-        USA & UK & Undetermined & Russia & Italy & Ukraine & Canada & India & France & AUS & Germany & ~ \\ \hline
-        P Lower & 0.028054804 & 0.048583398 & 0.031593187 & 0.541400257 & 0.21965594 & 0.362164771 & 0.059738116 & 0.117203443 & 0.059261907 & 0.012207338 & 0.087819002 \\ \hline
-        P Higher & 0.028068026 & 0.048785212 & 0.031759203 & 0.5433676 & 0.22102352 & 0.364167116 & 0.060250035 & 0.118132505 & 0.059894948 & 0.012349965 & 0.08892857 \\ \hline
-        S Lower & 0.007194402 & 0.011381484 & 0.020591251 & 0.103280476 & 0.004121762 & 0.303648166 & 4.92378855666366e-05 & 0.036829798 & 0.025074241 & 0.008787831 & 0.013750215 \\ \hline
-        S Higher & 0.007197631 & 0.011434873 & 0.020709022 & 0.103960507 & 0.004154048 & 0.305642271 & 4.97354561241869e-05 & 0.037156504 & 0.025343563 & 0.008897127 & 0.013947156 \\ \hline
-        PE Lower & 0.019108454 & 0.039364854 & 0.139774245 & 0.064539104 & 0.024890718 & 0.182401189 & 0.027154555 & 0.041369804 & 0.019229509 & 0.026236094 & 0.100999838 \\ \hline
-        PE Higher & 0.01911725 & 0.039535156 & 0.140478769 & 0.064996901 & 0.02507131 & 0.183746367 & 0.027392606 & 0.041772219 & 0.019425872 & 0.026540883 & 0.102218474 \\ \hline
-        IE Lower & 0.005074561 & 0.003365427 & 0.010344422 & 0.004095362 & 0.004219105 & 0.000145436 & 0.000162369 & 0.012430591 & 0.003030884 & 0.006076384 & 0.050258065 \\ \hline
-        IE Higher & 0.005076781 & 0.003379417 & 0.010402239 & 0.004124466 & 0.004254219 & 0.000146494 & 0.000163867 & 0.01254732 & 0.00306493 & 0.006142307 & 0.050924109 \\ \hline
-        F Lower & 0.729189532 & 0.598983902 & 0.575293575 & 0.121418255 & 0.606301665 & 0.037708712 & 0.680434717 & 0.472839324 & 0.640641598 & 0.643703107 & 0.559695064 \\ \hline
-        F Higher & 0.72929709 & 0.59999135 & 0.576684987 & 0.122252259 & 0.608169365 & 0.038046029 & 0.682336693 & 0.475229613 & 0.643273582 & 0.646347527 & 0.562828552 \\ \hline
-        R Lower & 0.000968563 & 0.000120395 & 0.00314389 & 0.000223195 & 0.000233831 & 0.000214194 & 0.002598059 & 0.002725339 & 0.002896677 & 0.003227745 & 0.00035166 \\ \hline
-        R Higher & 0.000968988 & 0.000120885 & 0.003161515 & 0.000225476 & 0.000235917 & 0.000215955 & 0.002622792 & 0.002753135 & 0.002926786 & 0.003264613 & 0.000357232 \\ \hline
-        PAk lower & 0.006597776 & 0.02816459 & 0.010621129 & 0.000198047 & 0.000205764 & 0.000234903 & 0.002536775 & 0.002613017 & 0.002949163 & 0.009049791 & 0.000343556 \\ \hline
-        PAk higher & 0.006601067 & 0.028290077 & 0.010686702 & 0.000199356 & 0.00020815 & 0.000237407 & 0.002557511 & 0.002637629 & 0.002979794 & 0.009152427 & 0.000347874 \\ \hline
-        Udt lower & 0.203700914 & 0.268822047 & 0.206950214 & 0.162319425 & 0.138154346 & 0.110209255 & 0.225230852 & 0.31087604 & 0.244015812 & 0.287857917 & 0.182614702 \\ \hline
-        Udt higher & 0.20378416 & 0.269676933 & 0.20780565 & 0.163399314 & 0.139100341 & 0.111071735 & 0.226722081 & 0.312883718 & 0.245990733 & 0.290158944 & 0.18461593 \\ \hline
-    \end{tabular}
-    \caption{The higher and lower 95\% confidence intervals for each attack motive by country (excel converted into LaTeX using resource [8])}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
-    \hline
-        USA & UK & Undetermined & Russia & Italy & Ukraine & Canada & India & France & AUS & Germany & ~ \\ \hline
-        MM lower & 0.058007924 & 0.078592577 & 0.075340009 & 0.168422275 & 0.075165868 & 0.099376909 & 0.04333961 & 0.197315778 & 0.051340522 & 0.052207211 & 0.032312911 \\ \hline
-        MM higher & 0.058032708 & 0.078926095 & 0.075760989 & 0.170097192 & 0.075777862 & 0.100673327 & 0.043716435 & 0.198717798 & 0.051876415 & 0.052764912 & 0.032675486 \\ \hline
-        EDoS  lower & 4.28214696415558e-06 & 4.04946183039335e-05 & 5.31279001318229e-05 & 9.98034807641123e-05 & 8.02921215062135e-05 & 0.000107242 & 7.5218105113672e-05 & 0.000105283 & 0.000116177 & 0.000162706 & 0.000157932 \\ \hline
-        EDoS higher & 4.28466736895096e-06 & 4.06622931563786e-05 & 5.35355813230518e-05 & 0.00010056 & 8.09160730414251e-05 & 0.000108286 & 7.56369515984661e-05 & 0.000106292 & 0.000117589 & 0.000164856 & 0.000159938 \\ \hline
-        IDoS lower & 1.62711467360738e-05 & 0.000180148 & 0.000192308 & 0.00041712 & 0.000406671 & 0.00056001 & 0.000320988 & 0.000388253 & 0.000448297 & 0.000404466 & 0.000591889 \\ \hline
-        IDoS higher & 1.62779369415267e-05 & 0.000181148 & 0.000193184 & 0.000420951 & 0.000410476 & 0.000567789 & 0.000324302 & 0.000391826 & 0.00045302 & 0.00040899 & 0.000599671 \\ \hline
-        DA lower & 0.242322186 & 0.252130366 & 0.083665777 & 0.157970832 & 0.446097533 & 0.401733639 & 0.357608194 & 0.172046341 & 0.369082268 & 0.216097291 & 0.407079481 \\ \hline
-        DA higher & 0.242403621 & 0.252958117 & 0.084124937 & 0.159555491 & 0.448177303 & 0.405185321 & 0.359576007 & 0.173409962 & 0.371760241 & 0.217938384 & 0.41034851 \\ \hline
-        PA lower & 0.003778729 & 0.00576359 & 0.000181669 & 0.020438477 & 0.000258284 & 0.018215769 & 0.006800454 & 0.043685832 & 0.005815711 & 0.003042588 & 0.006574318 \\ \hline
-        PA higher & 0.003780425 & 0.005792057 & 0.000182939 & 0.020670893 & 0.000260623 & 0.018455089 & 0.006857085 & 0.044096838 & 0.005878171 & 0.003074432 & 0.006646321 \\ \hline
-        EoS lower & 0.016076142 & 0.003358327 & 0.010262073 & 0.02019314 & 0.004602791 & 0.007165662 & 0.006469524 & 0.007299724 & 3.47395505698697e-05 & 0.005537229 & 0.003340655 \\ \hline
-        EoS higher & 0.016083404 & 0.003372576 & 0.010319138 & 0.020427429 & 0.004643534 & 0.007253302 & 0.00652386 & 0.007366929 & 3.51241639437261e-05 & 0.005593312 & 0.003384287 \\ \hline
-        EoEH lower & 0.113777931 & 0.112622064 & 0.207608702 & 0.070423276 & 0.044545641 & 0.180240116 & 0.07116359 & 0.07524672 & 0.036953458 & 0.093981365 & 0.097045224 \\ \hline
-        EoEH higher & 0.113822674 & 0.113050078 & 0.208591245 & 0.071159844 & 0.044908433 & 0.182356066 & 0.071793235 & 0.075918244 & 0.037345197 & 0.09494515 & 0.098198629 \\ \hline
-        EoNI lower & 0.004613413 & 0.005645349 & 0.028411154 & 0.014799888 & 0.002258992 & 0.01099786 & 0.004335773 & 0.007404614 & 0.005871195 & 0.010933477 & 0.00310208 \\ \hline
-        EoNI higher & 0.00461546 & 0.005670805 & 0.028580863 & 0.014961525 & 0.002279267 & 0.011141816 & 0.004371434 & 0.007478531 & 0.005939675 & 0.011050678 & 0.003139562 \\ \hline
-        EoAS lower & 0.491824257 & 0.479894518 & 0.456776821 & 0.43545388 & 0.36505718 & 0.170132794 & 0.446628819 & 0.441502642 & 0.448643535 & 0.536603293 & 0.367359576 \\ \hline
-        EoAS higher & 0.491946682 & 0.480929202 & 0.458271532 & 0.438441203 & 0.366949124 & 0.172075794 & 0.448588633 & 0.443538876 & 0.451416658 & 0.539172019 & 0.370298127 \\ \hline
-        EoDT lower & 0.00357096 & 0.005814454 & 0.019712557 & 0.006464124 & 0.000421214 & 0.007662704 & 0.000494739 & 0.005445721 & 0.003589261 & 0.003420452 & 0.010627022 \\ \hline
-        EoDT higher & 0.003572492 & 0.005838529 & 0.019818964 & 0.006543165 & 0.000424404 & 0.007759834 & 0.000499651 & 0.005499573 & 0.003628913 & 0.003458117 & 0.010767693 \\ \hline
-        Udt lower & 0.065850923 & 0.054475811 & 0.115672185 & 0.100918188 & 0.058338079 & 0.098502267 & 0.05998569 & 0.046295316 & 0.074430242 & 0.074148127 & 0.067372879 \\ \hline
-        Udt higher & 0.065878951 & 0.054723033 & 0.116226289 & 0.102020743 & 0.058855513 & 0.099728402 & 0.060451121 & 0.046738906 & 0.075223593 & 0.074890944 & 0.068217809 \\ \hline
-    \end{tabular}
-    \caption{The higher and lower 95\% confidence intervals for each attack subtype by country (excel converted into LaTeX using resource [8])}
-\end{figure}
     
-\end{landscape}
+    \caption{Predictive probability of a cyberattack having a particular motive by country (rounded to 3 d.p.) (excel translated to LaTeX using resource [12])} 
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{boxplot_summary.png}
+  \caption{Box plots used to answer Q3}
+\end{figure}
 
 \subsection{Analysis}
 
@@ -510,32 +436,7 @@ label most likely to be associated with?
 The posterior distribution of motives for the undetermined country appears to align most with the posterior
 distribution of Germany. Some of the overlap in the two distributions can be due to the high posterior variance
 for Germany. However, the relative proportions of the different motives within Germany match with that
-of the underdetermined country.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[scale=0.1]{boxplots/motive_undetermined}
-  \caption{Posterior motive distribution of undetermined country}
-\end{figure}
-\begin{figure}[H]
-  \centering
-  \includegraphics[scale=0.1]{boxplots/motive_germany}
-  \caption{Posterior motive distribution of Germany}
-\end{figure}
-
-On the otherhand, the posterior distribution of attack subtypes resembles Russia's posterior distribution. 
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[scale=0.1]{boxplots/subtype_undetermined}
-  \caption{Posterior attack subtype distribution of undetermined country}
-\end{figure}
-\begin{figure}[H]
-  \centering
-  \includegraphics[scale=0.1]{boxplots/subtype_russia}
-  \caption{Posterior attack subtype distribution of Russia}
-\end{figure}
-
+of the underdetermined country. On the otherhand, the posterior distribution of attack subtypes resembles Russia's posterior distribution. 
 These results suggest that the undetermined country might be either Russia or Germany, however
 it cannot be concluded without further analysis.
 
@@ -603,4 +504,23 @@ the data.
 
 [12] Converting excel files into LaTeX tables \url{tableconvert.com/excel-to-latex}
 }
+
+\pagebreak
+
+\begin{landscape}
+\subsection{Appendix}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{intervals_motive.png}
+  \caption{The higher and lower 95\% confidence intervals for each attack motive by country (excel converted into LaTeX using resource [12])}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{intervals_subtype.png}
+  \caption{The higher and lower 95\% confidence intervals for each attack subtype by country (excel converted into LaTeX using resource [12])}
+\end{figure}
+
+\end{landscape}
+
 \end{document}

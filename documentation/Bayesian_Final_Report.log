@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.29)  15 DEC 2026 11:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.29)  15 DEC 2026 12:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -573,7 +573,7 @@ File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 107
+LaTeX Font Info:    Trying to load font information for U+msa on input line 106
 .
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -582,7 +582,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/local/texlive/2024/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 107
+LaTeX Font Info:    Trying to load font information for U+msb on input line 106
 .
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -592,7 +592,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 1
-07.
+06.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
@@ -602,7 +602,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for T1+phv on input line 11
-8.
+6.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
@@ -612,12 +612,12 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 10000) in paragraph at lines 123--128
+Underfull \hbox (badness 10000) in paragraph at lines 121--126
 
  []
 
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-31.
+29.
 (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [1
@@ -626,32 +626,32 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 {/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
 al/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/texlive/2024
 /texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 148--152
+Underfull \hbox (badness 10000) in paragraph at lines 146--150
 
  []
 
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 184--188
+Underfull \hbox (badness 10000) in paragraph at lines 182--186
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 193--196
+Underfull \hbox (badness 10000) in paragraph at lines 191--194
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 197--205
+Underfull \hbox (badness 10000) in paragraph at lines 195--203
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 206--209
+Underfull \hbox (badness 10000) in paragraph at lines 204--207
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 210--213
+Underfull \hbox (badness 10000) in paragraph at lines 208--211
 
  []
 
@@ -660,10 +660,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 210--213
 File: ./figures/frequentist_motive_thetas.png Graphic file (type png)
 <use ./figures/frequentist_motive_thetas.png>
 Package pdftex.def Info: ./figures/frequentist_motive_thetas.png  used on input
- line 219.
+ line 217.
 (pdftex.def)             Requested size: 479.28946pt x 232.36755pt.
 
-Overfull \hbox (81.80447pt too wide) in paragraph at lines 219--220
+Overfull \hbox (81.80447pt too wide) in paragraph at lines 217--218
  [][] 
  []
 
@@ -671,10 +671,10 @@ Overfull \hbox (81.80447pt too wide) in paragraph at lines 219--220
 File: ./figures/frequentist_subtype_thetas.png Graphic file (type png)
 <use ./figures/frequentist_subtype_thetas.png>
 Package pdftex.def Info: ./figures/frequentist_subtype_thetas.png  used on inpu
-t line 225.
+t line 223.
 (pdftex.def)             Requested size: 474.2707pt x 235.88066pt.
 
-Overfull \hbox (76.78572pt too wide) in paragraph at lines 225--226
+Overfull \hbox (76.78572pt too wide) in paragraph at lines 223--224
  [][] 
  []
 
@@ -687,161 +687,115 @@ etas.png>]
 File: ./figures/kappa_country_share.png Graphic file (type png)
 <use ./figures/kappa_country_share.png>
 Package pdftex.def Info: ./figures/kappa_country_share.png  used on input line 
-239.
+237.
 (pdftex.def)             Requested size: 361.33441pt x 180.6672pt.
 
 [5 <./figures/kappa_country_share.png>] [6]
-<./figures/posterior_expected_motive_thetas.png, id=140, 2700.0875pt x 1459.452
-5pt>
-File: ./figures/posterior_expected_motive_thetas.png Graphic file (type png)
-<use ./figures/posterior_expected_motive_thetas.png>
-Package pdftex.def Info: ./figures/posterior_expected_motive_thetas.png  used o
-n input line 355.
-(pdftex.def)             Requested size: 270.02457pt x 145.9538pt.
-<./figures/posterior_expected_subtype_thetas.png, id=141, 2700.0875pt x 1459.45
-25pt>
-File: ./figures/posterior_expected_subtype_thetas.png Graphic file (type png)
-<use ./figures/posterior_expected_subtype_thetas.png>
-Package pdftex.def Info: ./figures/posterior_expected_subtype_thetas.png  used 
-on input line 361.
-(pdftex.def)             Requested size: 270.02457pt x 145.9538pt.
-<./figures/posterior_motive_thetas_variance.png, id=142, 2700.0875pt x 1459.452
-5pt>
-File: ./figures/posterior_motive_thetas_variance.png Graphic file (type png)
-<use ./figures/posterior_motive_thetas_variance.png>
-Package pdftex.def Info: ./figures/posterior_motive_thetas_variance.png  used o
-n input line 367.
-(pdftex.def)             Requested size: 270.02457pt x 145.9538pt.
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [7 <./figures/posterior_expected_motive_thetas.png> <./figures/posterior_expec
-ted_subtype_thetas.png>]
-<./figures/posterior_subtype_thetas_variance.png, id=152, 2700.0875pt x 1459.45
-25pt>
-File: ./figures/posterior_subtype_thetas_variance.png Graphic file (type png)
-<use ./figures/posterior_subtype_thetas_variance.png>
-Package pdftex.def Info: ./figures/posterior_subtype_thetas_variance.png  used 
-on input line 373.
-(pdftex.def)             Requested size: 270.02457pt x 145.9538pt.
+ [7]
+<./figures/posteriors_summary_statistics.png, id=145, 1121.18875pt x 626.34pt>
+File: ./figures/posteriors_summary_statistics.png Graphic file (type png)
+<use ./figures/posteriors_summary_statistics.png>
+Package pdftex.def Info: ./figures/posteriors_summary_statistics.png  used on i
+nput line 355.
+(pdftex.def)             Requested size: 448.46756pt x 250.53156pt.
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [8 <./figures/posterior_motive_thetas_variance.png> <./figures/posterior_subty
-pe_thetas_variance.png>] [9]
-Overfull \hbox (163.45927pt too wide) in paragraph at lines 418--438
+Overfull \hbox (50.98257pt too wide) in paragraph at lines 355--357
  [][] 
  []
 
+<./figures/boxplot_summary.png, id=146, 681.54625pt x 557.08125pt>
+File: ./figures/boxplot_summary.png Graphic file (type png)
+<use ./figures/boxplot_summary.png>
+Package pdftex.def Info: ./figures/boxplot_summary.png  used on input line 396.
 
-Overfull \hbox (422.9492pt too wide) in paragraph at lines 443--469
- [][] 
+(pdftex.def)             Requested size: 340.7723pt x 278.53995pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [8 <./figures/posteriors_summary_statistics.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 417--418
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 419--425
+
+ []
+
+[9 <./figures/boxplot_summary.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 426--427
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 448--449
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 450--452
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 453--455
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 456--459
+
+ []
+
+[10]
+Underfull \hbox (badness 10000) in paragraph at lines 493--494
+\T1/cmtt/m/n/9 proquest . com / dissertations-[]theses / analyzing-[]global-[]c
+yber-[]attack-[]correlates-[]through /
  []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [10
-
-]
-[11]
-Underfull \hbox (badness 10000) in paragraph at lines 476--477
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 491--492
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 493--499
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 500--501
-
- []
-
-<./figures/boxplots/motive_undetermined.png, id=178, 1178.4025pt x 991.705pt>
-File: ./figures/boxplots/motive_undetermined.png Graphic file (type png)
-<use ./figures/boxplots/motive_undetermined.png>
-Package pdftex.def Info: ./figures/boxplots/motive_undetermined.png  used on in
-put line 517.
-(pdftex.def)             Requested size: 117.84715pt x 99.1763pt.
-<./figures/boxplots/motive_germany.png, id=179, 1178.4025pt x 991.705pt>
-File: ./figures/boxplots/motive_germany.png Graphic file (type png)
-<use ./figures/boxplots/motive_germany.png>
-Package pdftex.def Info: ./figures/boxplots/motive_germany.png  used on input l
-ine 522.
-(pdftex.def)             Requested size: 117.84715pt x 99.1763pt.
+ [11]
+<./figures/intervals_motive.png, id=191, 1202.4925pt x 278.03876pt>
+File: ./figures/intervals_motive.png Graphic file (type png)
+<use ./figures/intervals_motive.png>
+Package pdftex.def Info: ./figures/intervals_motive.png  used on input line 514
+.
+(pdftex.def)             Requested size: 601.24478pt x 139.01903pt.
+<./figures/intervals_subtype.png, id=192, 1153.30875pt x 371.3875pt>
+File: ./figures/intervals_subtype.png Graphic file (type png)
+<use ./figures/intervals_subtype.png>
+Package pdftex.def Info: ./figures/intervals_subtype.png  used on input line 52
+0.
+(pdftex.def)             Requested size: 576.65297pt x 185.69328pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [12
 
-]
-<./figures/boxplots/subtype_undetermined.png, id=184, 1178.4025pt x 991.705pt>
-File: ./figures/boxplots/subtype_undetermined.png Graphic file (type png)
-<use ./figures/boxplots/subtype_undetermined.png>
-Package pdftex.def Info: ./figures/boxplots/subtype_undetermined.png  used on i
-nput line 530.
-(pdftex.def)             Requested size: 117.84715pt x 99.1763pt.
-<./figures/boxplots/subtype_russia.png, id=185, 1178.4025pt x 991.705pt>
-File: ./figures/boxplots/subtype_russia.png Graphic file (type png)
-<use ./figures/boxplots/subtype_russia.png>
-Package pdftex.def Info: ./figures/boxplots/subtype_russia.png  used on input l
-ine 535.
-(pdftex.def)             Requested size: 117.84715pt x 99.1763pt.
-
-Underfull \vbox (badness 1122) has occurred while \output is active []
-
- [13 <./figures/boxplots/motive_undetermined.png> <./figures/boxplots/motive_ge
-rmany.png> <./figures/boxplots/subtype_undetermined.png> <./figures/boxplots/su
-btype_russia.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 547--548
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 549--551
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 552--554
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 555--558
-
- []
-
-
-Underfull \vbox (badness 1735) has occurred while \output is active []
-
- [14]
-Underfull \hbox (badness 10000) in paragraph at lines 592--593
-\T1/cmtt/m/n/9 proquest . com / dissertations-[]theses / analyzing-[]global-[]c
-yber-[]attack-[]correlates-[]through /
- []
-
-[15] (./Bayesian_Final_Report.aux)
+ <./figures/intervals_motive.png>] [13 <./figures/intervals_subtype.png>]
+(./Bayesian_Final_Report.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
  ***********
 Package rerunfilecheck Info: File `Bayesian_Final_Report.out' has not changed.
-(rerunfilecheck)             Checksum: 6561717EAFD61B69CB656C54F078DC4A;4109.
+(rerunfilecheck)             Checksum: A63921E4C6033C80AAD88282585795C3;4119.
  ) 
 Here is how much of TeX's memory you used:
- 13934 strings out of 474116
- 221323 string characters out of 5743682
- 1974187 words of memory out of 5000000
- 35808 multiletter control sequences out of 15000+600000
- 603148 words of font info for 218 fonts, out of 8000000 for 9000
+ 13880 strings out of 474116
+ 218782 string characters out of 5743682
+ 1944187 words of memory out of 5000000
+ 35760 multiletter control sequences out of 15000+600000
+ 603278 words of font info for 220 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  89i,12n,95p,1018b,546s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
@@ -858,10 +812,10 @@ exlive/2024/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb></usr/local/tex
 live/2024/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/local/texlive/20
 24/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2024/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on Bayesian_Final_Report.pdf (15 pages, 1165083 bytes).
+Output written on Bayesian_Final_Report.pdf (13 pages, 1216786 bytes).
 PDF statistics:
- 305 PDF objects out of 1000 (max. 8388607)
- 235 compressed objects within 3 object streams
- 53 named destinations out of 1000 (max. 500000)
- 47336 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 281 PDF objects out of 1000 (max. 8388607)
+ 221 compressed objects within 3 object streams
+ 44 named destinations out of 1000 (max. 500000)
+ 47316 words of extra memory for PDF output out of 51595 (max. 10000000)
 
