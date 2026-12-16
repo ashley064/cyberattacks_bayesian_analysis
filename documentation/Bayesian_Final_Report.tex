@@ -255,17 +255,14 @@ fewer recorded events.
 \subsection{Monte Carlo (MC) Approximation}
 
 Because the dirichlet distribution is conjugate for the multinomial sampling model [11], the posterior distribution for the model is a well-defined dirichlet distribution. This
-means that the MC method can be used to sample from the posterior motive and subtype proportion posteriors for each country. The following method was used:\\
+means that the MC method can be used. The following method was used:\\
 
 1. The necessary posterior parameters were obtained (see the "Bayesian Models" section above). For a given country, this is an array $\alpha$ containing the number of attacks 
 in the country with each motive or event subtype.\\
-2. For each country, 1,000 samples were drawn from that country’s motive proportion posterior.\\
-3.  For each country, 1,000 samples were drawn from that country’s event subtype proportion posterior.\\
-4. For each country, the mean of the 1,000 motive theta samples for each motive type was calculated.\\
-5. For each country, the mean of the 1,000 attack subtype theta samples for each attack subtype was calculated.\\
-6. The posterior expected motive and event subtype proportions were plotted for each country. The generated plots are provided in the "Data Analysis and Results Interpretation"
-section of this report.\\
-7. The variance of the Monte Carlo theta samples for each motive type and attack subtype were plotted for each country. The generated plots are provided in the "Figures" subsection of this report.
+2. For each country, 1,000 samples were drawn from that country’s motive proportion posterior and event subtype proportion posterior.\\
+3. For each country, the mean of the 1,000 motive theta samples for each motive type and attack subtype were calculated.\\
+4. The posterior expected motive and event subtype proportions were plotted for each country.\\
+5. The variance of the Monte Carlo theta samples for each motive type and attack subtype were plotted for each country.
 
 \subsection{Building a Predictive Model}
 
@@ -277,13 +274,14 @@ listed a motives in the motive column.
 
 The logic for the predictive model for the number of attacks of each subtype expected to impact a given country is analogous to that provided above for motives. In this case,
 $\hat{\boldsymbol\theta_j}$ must be sampled from the posterior subtype distribution for the country of interest. In this study, predictive distributions were only obtained for 
-Russia, the United States, and Ukraine. Note that each $\mathbf{Y_j}$ obtained from the predictive distribution was then normalized by dividing the vector by the sum of the 
-total number of occurances of each motive or subtype to obtain predictive probabilities for each motive or subtype. 
+Russia, the United States, and Ukraine. Note that each $\mathbf{Y_j}$ obtained from the predictive distribution was then normalized by dividing by the vector's sum. 
 
 \section{Data Analysis and Results Interpretation}
 
-The posterior distribution was approximated using the Monte Carlo method, and the predictive motive and subtype predictive distributions for Russia, the United
-States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as described in the method above. 
+%The posterior distribution was approximated using the Monte Carlo method, and the predictive motive and subtype predictive distributions for Russia, the United
+%States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as described in the method above. 
+
+The results for the posterior of attack motives and subtypes were found using the method outlined above for Russia, the United States, and Ukraine.
 
 \subsection{Figures}
 
@@ -292,9 +290,9 @@ States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as
 %Having tables side-by-side: https://tex.stackexchange.com/questions/2832/how-can-i-have-two-tables-side-by-side
 \begin{figure}[H]
   \centering
-  \includegraphics[scale=0.35]{posteriors_summary_statistics.png}
-  \caption{The top left and right show the posterior expected proportions ($\theta$) attributed to each motive and subtype, respectively, by country.
-  The bottom left and right show the variance of Monte Carlo $\theta$ samples for each motive and subtype, respectively, by country}
+  \includegraphics[scale=0.26]{posteriors_summary_statistics.png}
+  \caption{The top two show the posterior expected proportions ($\theta$) for each motive and subtype, respectively, by country.
+  The bottom two show the variance of Monte Carlo $\theta$ samples for each motive and subtype, respectively, by country}
 \end{figure}
 
 \begin{figure}[H]
@@ -333,7 +331,7 @@ States, and Ukraine were obtained using sampled values of $\boldsymbol\theta$ as
 
 \begin{figure}[H]
   \centering
-  \includegraphics[scale=0.5]{boxplot_summary.png}
+  \includegraphics[scale=0.3]{boxplot_summary.png}
   \caption{Box plots used to answer Q3}
 \end{figure}
 
