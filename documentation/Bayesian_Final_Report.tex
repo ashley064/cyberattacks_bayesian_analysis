@@ -100,9 +100,13 @@
   Johns Hopkins University\\
   Baltimore, MD 21218 \\
   \texttt{skhadka3@jh.edu} \\
-  \And
-  \href{https://github.com/ashley064/cyberattacks_bayesian_analysis}{Github}\\
+  \texttt{Code available at \href{https://github.com/ashley064/cyberattacks_bayesian_analysis}{Github}} \\
 }
+
+% \\
+%  \And
+%  Github \\
+%  \href{https://github.com/ashley064/cyberattacks_bayesian_analysis}{Github}
 
 \begin{document}
 
@@ -216,7 +220,7 @@ Simultaneously, every other country accounts for less than 10\% individually.
 
 \section{Proposed Bayesian Method}
 
-\subsection{Bayesian Models Used: Hierarchical Dirichlet--Multinomial Model}
+\subsection{Bayesian Models Used: Hierarchical Dirichlet--Multinomial Model [13]}
 
 We model attack subtypes and motives separately using the same hierarchical structure. Let $j=1,\ldots,11$ index the country groups and let $k=1,\ldots,K$ index the categories. We use $K=10$ for
 attack subtypes and $K=8$ for motives. For country group $j$, let $\mathbf{y}_j=(y_{j1},\ldots,y_{jK})$ denote the observed category counts, with $n_j=\sum_{k=1}^{K}y_{jk}$. Let

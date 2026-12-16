@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 19:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 19:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -393,24 +393,24 @@ File: l3backend-pdftex.def 2026-12-02 L3 backend support: PDF output (pdfTeX)
 ) (./Bayesian_Final_Report.aux)
 \openout1 = `Bayesian_Final_Report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 111.
+LaTeX Font Info:    ... okay on input line 111.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 111.
+LaTeX Font Info:    ... okay on input line 111.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 111.
+LaTeX Font Info:    ... okay on input line 111.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 111.
+LaTeX Font Info:    ... okay on input line 111.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 111.
+LaTeX Font Info:    ... okay on input line 111.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 111.
+LaTeX Font Info:    ... okay on input line 111.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 111.
+LaTeX Font Info:    ... okay on input line 111.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 111.
+LaTeX Font Info:    ... okay on input line 111.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 111.
+LaTeX Font Info:    ... okay on input line 111.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -488,18 +488,18 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: subfig package v1.3 is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 105.
+Package hyperref Info: Link coloring OFF on input line 111.
  (./Bayesian_Final_Report.out) (./Bayesian_Final_Report.out)
 \@outlinefile=\write3
 \openout3 = `Bayesian_Final_Report.out'.
 
-LaTeX Info: Redefining \microtypecontext on input line 105.
-Package microtype Info: Applying patch `item' on input line 105.
-Package microtype Info: Applying patch `toc' on input line 105.
-Package microtype Info: Applying patch `eqnum' on input line 105.
-Package microtype Info: Applying patch `footnote' on input line 105.
-Package microtype Info: Applying patch `verbatim' on input line 105.
-LaTeX Info: Redefining \microtypesetup on input line 105.
+LaTeX Info: Redefining \microtypecontext on input line 111.
+Package microtype Info: Applying patch `item' on input line 111.
+Package microtype Info: Applying patch `toc' on input line 111.
+Package microtype Info: Applying patch `eqnum' on input line 111.
+Package microtype Info: Applying patch `footnote' on input line 111.
+Package microtype Info: Applying patch `verbatim' on input line 111.
+LaTeX Info: Redefining \microtypesetup on input line 111.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -517,7 +517,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 118.
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 124.
  (/Users/samairakhadka/Library/TinyTeX/texmf-dist/tex/latex/psnfss/t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
@@ -526,114 +526,104 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 10000) in paragraph at lines 123--128
+Underfull \hbox (badness 10000) in paragraph at lines 129--134
 
  []
 
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 131.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 137.
 (/Users/samairakhadka/Library/TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [1
 
 
 {/Users/samairakhadka/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 148--152
+Underfull \hbox (badness 10000) in paragraph at lines 154--158
 
  []
 
 [2] (/Users/samairakhadka/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 181.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 187.
  (/Users/samairakhadka/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/Users/samairakhadka/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 181.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 187.
  (/Users/samairakhadka/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/Users/samairakhadka/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-<./figures/usa_frequentist.png, id=98, 913.4125pt x 383.4325pt>
+<./figures/usa_frequentist.png, id=99, 913.4125pt x 383.4325pt>
 File: ./figures/usa_frequentist.png Graphic file (type png)
 <use ./figures/usa_frequentist.png>
-Package pdftex.def Info: ./figures/usa_frequentist.png  used on input line 194.
+Package pdftex.def Info: ./figures/usa_frequentist.png  used on input line 200.
 (pdftex.def)             Requested size: 365.35854pt x 153.37029pt.
-<./figures/kappa_country_share.png, id=100, 3011.25pt x 1505.625pt>
+<./figures/kappa_country_share.png, id=101, 3011.25pt x 1505.625pt>
 File: ./figures/kappa_country_share.png Graphic file (type png)
 <use ./figures/kappa_country_share.png>
-Package pdftex.def Info: ./figures/kappa_country_share.png  used on input line 207.
+Package pdftex.def Info: ./figures/kappa_country_share.png  used on input line 213.
 (pdftex.def)             Requested size: 301.14264pt x 150.57132pt.
  [3 <./figures/usa_frequentist.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 257--259
+Underfull \hbox (badness 10000) in paragraph at lines 263--265
 
  []
 
 [4 <./figures/kappa_country_share.png>]
-<./figures/posteriors_summary_statistics.png, id=121, 1121.18875pt x 626.34pt>
+<./figures/posteriors_summary_statistics.png, id=122, 1121.18875pt x 626.34pt>
 File: ./figures/posteriors_summary_statistics.png Graphic file (type png)
 <use ./figures/posteriors_summary_statistics.png>
-Package pdftex.def Info: ./figures/posteriors_summary_statistics.png  used on input line 293.
+Package pdftex.def Info: ./figures/posteriors_summary_statistics.png  used on input line 299.
 (pdftex.def)             Requested size: 291.5022pt x 162.84454pt.
  [5 <./figures/posteriors_summary_statistics.png>]
-<./figures/boxplot_summary.png, id=129, 628.3475pt x 497.86pt>
+<./figures/boxplot_summary.png, id=130, 628.3475pt x 497.86pt>
 File: ./figures/boxplot_summary.png Graphic file (type png)
 <use ./figures/boxplot_summary.png>
-Package pdftex.def Info: ./figures/boxplot_summary.png  used on input line 334.
+Package pdftex.def Info: ./figures/boxplot_summary.png  used on input line 340.
 (pdftex.def)             Requested size: 188.50569pt x 149.35915pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 340--341
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 355--356
+Underfull \hbox (badness 10000) in paragraph at lines 346--347
 
  []
 
 [6 <./figures/boxplot_summary.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 357--363
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 364--365
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 386--390
+Underfull \hbox (badness 10000) in paragraph at lines 392--396
 
  []
 
 [7]
-Underfull \hbox (badness 10000) in paragraph at lines 424--425
+Underfull \hbox (badness 10000) in paragraph at lines 430--431
 \T1/cmtt/m/n/9 proquest . com / dissertations-[]theses / analyzing-[]global-[]cyber-[]attack-[]correlates-[]through /
  []
 
+
+Underfull \hbox (badness 2772) in paragraph at lines 444--446
+[]\T1/ptm/m/n/9 (+20) [13] Bayesian heirar-chi-cal mod-el-ing []$\T1/cmtt/m/n/9 https : / / en . wikipedia . org / wiki / Bayesian _ hierarchical _
+ []
+
 [8]
-<./figures/intervals_motive.png, id=169, 1202.4925pt x 278.03876pt>
+<./figures/intervals_motive.png, id=173, 1202.4925pt x 278.03876pt>
 File: ./figures/intervals_motive.png Graphic file (type png)
 <use ./figures/intervals_motive.png>
-Package pdftex.def Info: ./figures/intervals_motive.png  used on input line 445.
+Package pdftex.def Info: ./figures/intervals_motive.png  used on input line 453.
 (pdftex.def)             Requested size: 601.24478pt x 139.01903pt.
-<./figures/intervals_subtype.png, id=170, 1153.30875pt x 371.3875pt>
+<./figures/intervals_subtype.png, id=174, 1153.30875pt x 371.3875pt>
 File: ./figures/intervals_subtype.png Graphic file (type png)
 <use ./figures/intervals_subtype.png>
-Package pdftex.def Info: ./figures/intervals_subtype.png  used on input line 446.
+Package pdftex.def Info: ./figures/intervals_subtype.png  used on input line 454.
 (pdftex.def)             Requested size: 576.65297pt x 185.69328pt.
  [9
 
  <./figures/intervals_motive.png> <./figures/intervals_subtype.png>]
-<./figures/frequentist_motive_thetas.png, id=178, 958.58125pt x 464.73625pt>
+<./figures/frequentist_motive_thetas.png, id=182, 958.58125pt x 464.73625pt>
 File: ./figures/frequentist_motive_thetas.png Graphic file (type png)
 <use ./figures/frequentist_motive_thetas.png>
-Package pdftex.def Info: ./figures/frequentist_motive_thetas.png  used on input line 456.
+Package pdftex.def Info: ./figures/frequentist_motive_thetas.png  used on input line 464.
 (pdftex.def)             Requested size: 671.0023pt x 325.31316pt.
 
-Overfull \hbox (20.57231pt too wide) in paragraph at lines 456--457
+Overfull \hbox (20.57231pt too wide) in paragraph at lines 464--465
  [][] 
  []
 
@@ -641,13 +631,13 @@ Overfull \hbox (20.57231pt too wide) in paragraph at lines 456--457
 
 
  <./figures/frequentist_motive_thetas.png>]
-<./figures/frequentist_subtype_thetas.png, id=185, 948.54375pt x 471.7625pt>
+<./figures/frequentist_subtype_thetas.png, id=189, 948.54375pt x 471.7625pt>
 File: ./figures/frequentist_subtype_thetas.png Graphic file (type png)
 <use ./figures/frequentist_subtype_thetas.png>
-Package pdftex.def Info: ./figures/frequentist_subtype_thetas.png  used on input line 466.
+Package pdftex.def Info: ./figures/frequentist_subtype_thetas.png  used on input line 474.
 (pdftex.def)             Requested size: 663.97609pt x 330.23149pt.
 
-Overfull \hbox (13.5461pt too wide) in paragraph at lines 466--467
+Overfull \hbox (13.5461pt too wide) in paragraph at lines 474--475
  [][] 
  []
 
@@ -660,21 +650,21 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-02>
  ***********
 Package rerunfilecheck Info: File `Bayesian_Final_Report.out' has not changed.
-(rerunfilecheck)             Checksum: 617D8697162EA5543D1B054FA7616BB2;3260.
+(rerunfilecheck)             Checksum: 2E8D715F4FEC15C46117505AF815223B;3288.
  ) 
 Here is how much of TeX's memory you used:
  15258 strings out of 468869
  249433 string characters out of 5451323
- 716273 words of memory out of 5000000
+ 717367 words of memory out of 5000000
  44093 multiletter control sequences out of 15000+600000
  673048 words of font info for 214 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  87i,12n,93p,1018b,561s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/samairakhadka/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0900.600pk> </Users/samairakhadka/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on Bayesian_Final_Report.pdf (11 pages, 1251117 bytes).
+Output written on Bayesian_Final_Report.pdf (11 pages, 1253969 bytes).
 PDF statistics:
- 328 PDF objects out of 1000 (max. 8388607)
- 207 compressed objects within 3 object streams
+ 341 PDF objects out of 1000 (max. 8388607)
+ 211 compressed objects within 3 object streams
  41 named destinations out of 1000 (max. 500000)
  47305 words of extra memory for PDF output out of 51595 (max. 10000000)
 
