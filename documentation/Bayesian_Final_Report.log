@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 19:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 20:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -650,7 +650,7 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-02>
  ***********
 Package rerunfilecheck Info: File `Bayesian_Final_Report.out' has not changed.
-(rerunfilecheck)             Checksum: 2E8D715F4FEC15C46117505AF815223B;3288.
+(rerunfilecheck)             Checksum: 617D8697162EA5543D1B054FA7616BB2;3260.
  ) 
 Here is how much of TeX's memory you used:
  15258 strings out of 468869
@@ -661,7 +661,7 @@ Here is how much of TeX's memory you used:
  14 hyphenation exceptions out of 8191
  87i,12n,93p,1018b,561s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/samairakhadka/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0900.600pk> </Users/samairakhadka/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></Users/samairakhadka/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on Bayesian_Final_Report.pdf (11 pages, 1253969 bytes).
+Output written on Bayesian_Final_Report.pdf (11 pages, 1253803 bytes).
 PDF statistics:
  341 PDF objects out of 1000 (max. 8388607)
  211 compressed objects within 3 object streams
