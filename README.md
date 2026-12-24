@@ -13,3 +13,8 @@ is located in `/code/cleaned_cyber_data.csv`.
 - `/code/descriptive_statistics.R`: File containing the code used to derive the frequentist statistical findings from the cleaned data
 - `/code/preliminary_findings.R`: File containing the code used to derive the Bayesian findings presented in the final report
 
+## Known Limitations / Future Work
+The following feedback was provided on our work as part of the grading process:
+- The shared parameter mu is not updated using the data.
+- Predictions presented do not currently propagate posterior parameter uncertainty.
+- The interpretation of probability estimates could be clarified to better reflect what the model measures.
